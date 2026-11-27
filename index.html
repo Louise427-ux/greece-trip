@@ -84,6 +84,13 @@ ol.tl li>div p{margin:3px 0 0;font-size:14px;color:var(--mute)}
 .blk li small{color:var(--mute)}
 .eat{background:#fbf7f0}
 .warn{background:var(--amber-l)}
+#tx{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;font-family:inherit;resize:vertical}
+.trbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.trbtns a{display:block;text-align:center;text-decoration:none;background:var(--blue);color:#fff;border-radius:10px;padding:10px 6px;font-size:15px}
+.trbtns a.alt{background:var(--blue-l);color:var(--blue-d)}
+.phr td:first-child{width:34%}
+.phr .gr{font-size:19px;font-weight:600;color:var(--blue-d)}
+.phr .say{font-size:13px;color:var(--mute)}
 a.map{font-size:12px;margin-left:4px;white-space:nowrap;text-decoration:none;background:var(--blue-l);border-radius:6px;padding:0 6px}
 
 /* info */
@@ -108,6 +115,7 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
   <a href="#today">今天</a>
   <a href="#todo">提前要办</a>
   <a href="#plan">每日行程</a>
+  <a href="#translate">翻译</a>
   <a href="#info">住宿交通</a>
   <a href="#tips">须知</a>
 </nav>
@@ -571,6 +579,41 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
   </article>
 </section>
 
+<!-- ===== 翻译 ===== -->
+<section id="translate">
+  <h2>翻译</h2>
+  <div class="card">
+    <textarea id="tx" placeholder="把看不懂的希腊语（或想说的中文）粘贴到这里，再点下面的按钮"></textarea>
+    <div class="trbtns">
+      <a data-tr="g-el-zh" href="https://translate.google.com/?sl=el&amp;tl=zh-CN&amp;op=translate" target="_blank">希腊语 → 中文<br><small>谷歌</small></a>
+      <a data-tr="g-zh-el" href="https://translate.google.com/?sl=zh-CN&amp;tl=el&amp;op=translate" target="_blank">中文 → 希腊语<br><small>谷歌</small></a>
+      <a class="alt" data-tr="b-el-zh" href="https://www.bing.com/translator?from=el&amp;to=zh-Hans" target="_blank">希腊语 → 中文<br><small>必应</small></a>
+      <a class="alt" data-tr="b-zh-el" href="https://www.bing.com/translator?from=zh-Hans&amp;to=el" target="_blank">中文 → 希腊语<br><small>必应</small></a>
+      <a class="alt" data-tr="g-auto-zh" href="https://translate.google.com/?sl=auto&amp;tl=zh-CN&amp;op=translate" target="_blank">任何语言 → 中文<br><small>谷歌 · 西班牙语也能用</small></a>
+      <a class="alt" data-tr="b-auto-zh" href="https://www.bing.com/translator?from=auto-detect&amp;to=zh-Hans" target="_blank">任何语言 → 中文<br><small>必应</small></a>
+    </div>
+    <p class="note">谷歌翻译最准，但在国内打不开，到了希腊用 eSIM 流量就能用。必应国内外都能打开。<br>📷 <b>看菜单、路牌</b>：微信「扫一扫」→ 底部选「翻译」，对着拍就能翻成中文。</p>
+  </div>
+
+  <h2>常用希腊语<small>手机直接给对方看</small></h2>
+  <div class="card">
+    <table class="phr">
+      <tr><td>你好</td><td><div class="gr">Γεια σας</div><div class="say">读：呀 萨斯</div></td></tr>
+      <tr><td>谢谢</td><td><div class="gr">Ευχαριστώ</div><div class="say">读：埃夫哈里斯托</div></td></tr>
+      <tr><td>请 / 不客气</td><td><div class="gr">Παρακαλώ</div><div class="say">读：帕拉卡咯</div></td></tr>
+      <tr><td>是</td><td><div class="gr">Ναι</div><div class="say">读：内（听着像英语的 no，其实是"是"！）</div></td></tr>
+      <tr><td>不是</td><td><div class="gr">Όχι</div><div class="say">读：哦嘿</div></td></tr>
+      <tr><td>多少钱？</td><td><div class="gr">Πόσο κάνει;</div><div class="say">读：波索 卡尼</div></td></tr>
+      <tr><td>请结账</td><td><div class="gr">Τον λογαριασμό, παρακαλώ</div><div class="say">读：顿 罗加里亚兹莫，帕拉卡咯</div></td></tr>
+      <tr><td>厕所在哪？</td><td><div class="gr">Πού είναι η τουαλέτα;</div><div class="say">读：普 伊奈 伊 图阿莱塔</div></td></tr>
+      <tr><td>我要这个（指着菜单）</td><td><div class="gr">Θέλω αυτό</div><div class="say">读：塞罗 阿夫托</div></td></tr>
+      <tr><td>很好吃！</td><td><div class="gr">Πολύ νόστιμο!</div><div class="say">读：波利 诺斯蒂莫</div></td></tr>
+      <tr><td>救命！</td><td><div class="gr">Βοήθεια!</div><div class="say">读：沃伊西亚</div></td></tr>
+    </table>
+    <p class="note">大多数餐馆、酒店、景点的工作人员都会说英语，用英语沟通完全没问题。上面这些用来打招呼和应急，说一句"埃夫哈里斯托"对方会很开心。</p>
+  </div>
+</section>
+
 <!-- ===== 住宿交通 ===== -->
 <section id="info">
   <h2>住宿</h2>
@@ -753,6 +796,26 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
   }
 
   paint();
+
+  var TR={
+    'g-el-zh':['https://translate.google.com/?sl=el&tl=zh-CN&op=translate','&text='],
+    'g-zh-el':['https://translate.google.com/?sl=zh-CN&tl=el&op=translate','&text='],
+    'g-auto-zh':['https://translate.google.com/?sl=auto&tl=zh-CN&op=translate','&text='],
+    'b-el-zh':['https://www.bing.com/translator?from=el&to=zh-Hans','&text='],
+    'b-zh-el':['https://www.bing.com/translator?from=zh-Hans&to=el','&text='],
+    'b-auto-zh':['https://www.bing.com/translator?from=auto-detect&to=zh-Hans','&text=']
+  };
+  var tx=document.getElementById('tx');
+  var trLinks=[].slice.call(document.querySelectorAll('a[data-tr]'));
+  function updateTr(){
+    var v=tx.value.trim().slice(0,1500);
+    trLinks.forEach(function(a){
+      var t=TR[a.getAttribute('data-tr')];
+      a.href=t[0]+(v?t[1]+encodeURIComponent(v):'');
+    });
+  }
+  tx.addEventListener('input',updateTr);
+  updateTr();
 })();
 </script>
 </body>
