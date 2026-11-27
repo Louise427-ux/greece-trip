@@ -76,6 +76,15 @@ ol.tl li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line
 ol.tl li:last-child{border-bottom:0}
 ol.tl time{flex:0 0 54px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
 .leg{font-weight:700;margin:22px 0 4px;color:var(--mute);font-size:14px;letter-spacing:1px}
+ol.tl li>div p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.blk{margin-top:12px;border-radius:10px;padding:10px 12px}
+.blk h4{margin:0 0 6px;font-size:15px}
+.blk ul{margin:0;padding-left:18px;font-size:14.5px}
+.blk li{margin:6px 0}
+.blk li small{color:var(--mute)}
+.eat{background:#fbf7f0}
+.warn{background:var(--amber-l)}
+a.map{font-size:12px;margin-left:4px;white-space:nowrap;text-decoration:none;background:var(--blue-l);border-radius:6px;padding:0 6px}
 
 /* info */
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -218,7 +227,15 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
     </div></label></li>
     <li class="todo" data-id="calcot" data-due="2027-02-02"><label><input type="checkbox"><div>
       <b><span class="tag tme">我</span>订 2/4 烤大葱（calçots）午餐<span class="due"></span></b>
-      <p>很多店的套餐两人起订，选可以单点的店（例如 El Glop），提前一天订位，说明一个人。</p>
+      <p>首选 Bodega Joan（+34 932 204 756，套餐 €34.90），电话说明一个人；不接受单人就去 El Glop Gràcia 单点。</p>
+    </div></label></li>
+    <li class="todo" data-id="dinners" data-due="2027-01-27"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>订雅典两顿晚餐<span class="due"></span></b>
+      <p>1/30 周六 Mani Mani（Koukaki），1/31 告别晚餐 Strofi（要屋顶露台 / 看卫城的位子）。谷歌地图上找到店直接在线订，或让房东帮忙打电话。</p>
+    </div></label></li>
+    <li class="todo" data-id="montserrat" data-due="2027-02-01"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>查蒙塞拉特 Sant Joan 缆车是否检修停运<span class="due"></span></b>
+      <p>montserratvisita.com。停运就买不含这段缆车的联票，改走步道上山。</p>
     </div></label></li>
   </ul>
 </section>
@@ -226,133 +243,273 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
 <!-- ===== 每日行程 ===== -->
 <section id="plan">
   <h2>每日行程<small>希腊比北京慢 6 小时，西班牙慢 7 小时</small></h2>
+  <p class="note">📍 地图链接用谷歌地图打开（需要 eSIM 流量）。餐馆营业时间是 2026 年 11 月查的，冬天可能变，去之前在谷歌地图上看一眼。人均价不含酒。</p>
 
   <div class="leg">—— 希腊 · 三人同行 ——</div>
 
   <article class="day" data-date="2027-01-23">
     <header><span class="date">1/23 周六</span><h3>抵达雅典</h3><span class="stay">🏠 住 Sky &amp; Stone（卫城区）</span></header>
     <div class="body"><ol class="tl">
-      <li><time>07:30</time><div><span class="tag ttwo">同伴</span>落地雅典机场 → 地铁 M3 进城（€9，约 40 分钟）</div></li>
-      <li><time>09:30</time><div><span class="tag ttwo">同伴</span>到公寓放行李 → 宪法广场看整点卫兵换岗 → Plaka 吃早午餐 → 回去补觉</div></li>
-      <li><time>14:30</time><div><span class="tag tme">我</span>落地 → 地铁进城，约 16:00 到公寓会合</div></li>
-      <li><time>17:15</time><div><span class="tag t3">三人</span>战神山（Areopagus）看卫城日落，免费，坡很缓</div></li>
-      <li><time>19:00</time><div>Monastiraki 一带晚餐，早睡倒时差</div></li>
-    </ol></div>
+      <li><time>07:30</time><div><span class="tag ttwo">同伴</span>落地，入境、取行李约 1 小时
+        <p>跟着 Metro 标志走到机场地铁站，买机场单程票 €9，坐蓝线 M3 到 Syntagma（宪法广场），换红线 M2 往南坐一站到 Akropoli，约 50 分钟。上车前在闸机刷票。</p></div></li>
+      <li><time>09:30</time><div><span class="tag ttwo">同伴</span>到 Sky &amp; Stone 放行李（提前和房东约好）</div></li>
+      <li><time>11:00</time><div><span class="tag ttwo">同伴</span>宪法广场无名战士墓前<b>整点卫兵换岗</b>，每小时一次，约 10 分钟
+        <p>卫兵穿百褶裙、绒球鞋，踢正步的慢动作很有看头。站在议会大楼正前方台阶下面看得最清楚。</p></div></li>
+      <li><time>11:30</time><div><span class="tag ttwo">同伴</span>穿过国家花园走到 Plaka 老城区吃早午餐，然后回公寓补觉</div></li>
+      <li><time>14:30</time><div><span class="tag tme">我</span>落地，同样坐地铁，约 16:00 到公寓会合</div></li>
+      <li><time>17:00</time><div><span class="tag t3">三人</span>步行 15 分钟到<b>战神山</b>（Areopagus）看卫城日落（约 17:40）
+        <p>一块光秃秃的大岩石，正对卫城山门，脚下是古市集和整个雅典城区。免费、24 小时开放，旁边有铁楼梯上去，不用攀爬。</p></div></li>
+      <li><time>18:30</time><div>下山到 Monastiraki 广场吃晚饭，早点睡倒时差</div></li>
+    </ol>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li><b>Thanasis</b>（Monastiraki 广场边，Mitropoleos 69）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Thanasis+Kebab+Mitropoleos+69+Athens" target="_blank">📍地图</a><br>开了几十年的烤肉卷老店，招牌是 kebab（加了洋葱番茄的肉肠卷 pita），翻台快。<small>人均 €12–15</small></li>
+      <li><b>Lukumades</b>（Aiolou 21）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Lukumades+Aiolou+21+Athens" target="_blank">📍地图</a><br>希腊小油炸甜甜圈 loukoumades，现炸淋蜂蜜，饭后甜点。<small>€5–7</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>战神山的大理石被几千年的脚步磨得像冰一样滑，<b>一定走铁楼梯</b>，下雨天别上去。</li>
+      <li>地铁 M3 和 Monastiraki 一带扒手多：背包背在胸前，手机别插后裤兜。</li>
+      <li>第一天别安排太满，时差最难受是下午 3–5 点，困了就回去睡。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-24">
-    <header><span class="date">1/24 周日</span><h3>雅典精华</h3><span class="stay">🏠 住 Sky &amp; Stone</span></header>
+    <header><span class="date">1/24 周日</span><h3>卫城 + 周日大换岗</h3><span class="stay">🏠 住 Sky &amp; Stone</span></header>
     <div class="body"><ol class="tl">
-      <li><time>08:00</time><div><span class="tag key">关键</span>卫城开门就进，约 2–2.5 小时（冬天人少）</div></li>
-      <li><time>11:00</time><div>宪法广场<b>周日盛装大换岗</b>（只有周日有）</div></li>
-      <li><time>午餐</time><div>Plaka / Monastiraki</div></li>
-      <li><time>下午</time><div>卫城博物馆 或 古阿哥拉（二选一，看体力）</div></li>
-      <li><time>晚上</time><div>Psyrri 区晚餐。<b>早点睡，明早 6:15 出门</b></div></li>
+      <li><time>07:45</time><div>步行到卫城南入口或西门（看门票上写的入口），排队安检</div></li>
+      <li><time>08:00</time><div><span class="tag key">关键</span><b>卫城</b>开门就进，约 2–2.5 小时
+        <p>路线：山门（Propylaea）→ 帕特农神庙 → 伊瑞克提翁神庙的六尊少女柱 → 东北角观景台俯瞰全城。下山时走南坡，顺路看狄奥尼索斯剧场（欧洲最古老的剧场，门票包含）。</p></div></li>
+      <li><time>10:40</time><div>步行约 20 分钟到宪法广场，提前占位</div></li>
+      <li><time>11:00</time><div><b>周日盛装大换岗</b>：整个仪仗队带军乐团游行，约 40 分钟，只有周日有</div></li>
+      <li><time>12:30</time><div>步行 15 分钟到 Theatrou 广场吃午饭（见下）</div></li>
+      <li><time>14:30</time><div><b>卫城博物馆</b>，约 2 小时
+        <p>脚下是玻璃地板，能看到下面的古城遗址；顶层是帕特农神庙的原尺寸展厅，正对着窗外真的帕特农神庙。少女柱的原件也在这里（山上那些是复制品）。三楼咖啡厅露台可以看卫城。</p></div></li>
+      <li><time>17:00</time><div>回公寓休息、收拾行李</div></li>
+      <li><time>19:00</time><div>Psyrri 区吃晚饭，<b>早点睡，明早 6:15 出门</b></div></li>
     </ol>
-    <div class="tip">今晚把行李收好，明早直接走。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>午餐 <b>Klimataria</b>（Plateia Theatrou 2）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Klimataria+Plateia+Theatrou+2+Athens" target="_blank">📍地图</a><br>1927 年开到现在的老酒馆，<b>周末有现场 rebetiko 老歌演唱</b>。点烤箱慢烤的羊肉配土豆、黄豌豆泥 fava、葡萄叶包饭 dolmades。<small>人均 €25–35</small></li>
+      <li>晚餐 <b>Avli</b>（Agiou Dimitriou 12，Psyrri）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Avli+Agiou+Dimitriou+12+Athens" target="_blank">📍地图</a><br>藏在小巷里的院子酒馆，格子桌布、老希腊音乐。点肉丸 keftedes、煎奶酪 saganaki、炸土豆。<small>人均 €15–20</small></li>
+      <li>晚餐备选 <b>Telis</b>（Evripidou 86）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Telis+Evripidou+86+Athens" target="_blank">📍地图</a><br>1978 年开业，菜单只有一样：炭烤猪排 + 薯条 + 面包，本地人的心头好。<small>人均 €12–15</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>卫城不能带大背包，只带小包；山上没有遮挡，冬天风大，穿防风外套和防滑鞋（大理石路面很滑）。</li>
+      <li>卫城冬季下午很早关门，所以安排在早上。门票以官网 hhticket.gr 为准，入口在票上写着。</li>
+      <li><b>希腊周日大部分商店关门</b>，今天别计划购物。</li>
+      <li>今晚把行李收好，明早直接拎着走。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-25" data-headsup="明早 06:15 出门赶 06:58 的火车，Larissa 火车站（地铁 M2 Larissa Station）。">
-    <header><span class="date">1/25 周一</span><h3>火车去卡兰巴卡</h3><span class="stay">🏠 住 SkyLoft（卡兰巴卡）</span></header>
+    <header><span class="date">1/25 周一</span><h3>火车去卡兰巴卡 + 大迈泰奥拉</h3><span class="stay">🏠 住 SkyLoft（卡兰巴卡）</span></header>
     <div class="body"><ol class="tl">
-      <li><time>06:15</time><div>出门，地铁 M2 到 <b>Larissa Station</b>（雅典火车总站）</div></li>
-      <li><time>06:58</time><div><span class="tag key">关键</span>火车开 → 10:01 到 Paleofarsalos → 换 10:30 的 Hellenic Train 大巴</div></li>
-      <li><time>12:30</time><div>到卡兰巴卡。买卷饼带走，去 SkyLoft 放行李</div></li>
-      <li><time>13:15</time><div><span class="tag key">关键</span>打车上<b>大迈泰奥拉修道院</b>（约 €10）。今天 14:00 关门，明天周二闭馆，<b>这是唯一能进去的机会</b>。约 300 级台阶，不爬的人在观景台等</div></li>
-      <li><time>下午</time><div>各观景台拍照，17:40 左右看日落</div></li>
-      <li><time>晚上</time><div>镇上晚餐；<b>和包车司机确认 1/27 早上 8:30</b></div></li>
+      <li><time>06:15</time><div>出门，地铁 M2 坐到 <b>Larissa Station</b>（雅典火车总站，和地铁站同名）</div></li>
+      <li><time>06:58</time><div><span class="tag key">关键</span>火车出发
+        <p>10:01 到 Paleofarsalos 下车，站外就是 Hellenic Train 的接驳大巴，10:30 开，一张票到底。车上可以补觉，路上是色萨利平原。</p></div></li>
+      <li><time>12:30</time><div>到卡兰巴卡。车站旁买 gyros 卷饼带走，打车去 SkyLoft 放行李</div></li>
+      <li><time>13:15</time><div><span class="tag key">关键</span>打车上<b>大迈泰奥拉修道院</b>（Great Meteoron，约 15 分钟，€10 左右）
+        <p>迈泰奥拉最大、最高的修道院，14 世纪建在 600 多米高的巨石顶上。里面有壁画教堂、老厨房、修士头骨室。<b>今天 14:00 关门，明天周二闭馆，这是唯一能进去的机会。</b>从停车场上去约 300 级台阶，不爬的人在对面观景台等，视角一样震撼。</p></div></li>
+      <li><time>14:30</time><div>沿山顶公路往回走，在路边各个观景台停车拍照（让司机等，或叫回程车）
+        <p>能同时看到 Varlaam、Rousanou 等几座修道院悬在石柱顶上。</p></div></li>
+      <li><time>17:15</time><div><b>Psaropetra 观景台</b>看日落（约 17:40），晚霞照在石林上</div></li>
+      <li><time>19:00</time><div>回镇上吃晚饭；<b>和包车司机确认 1/27 早上 8:30</b></div></li>
     </ol>
-    <div class="tip">修道院：每座 €5 只收现金；女士需穿过膝裙子（门口可免费借围裙），肩膀不能露。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>午餐：火车站附近的 gyros 小店，买了路上吃。时间紧，别坐下来吃。</li>
+      <li>晚餐 <b>Valia Calda</b>（Trikalon 91）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Valia+Calda+Restaurant+Kalambaka" target="_blank">📍地图</a><br>做当地山区瓦拉几族的家常菜，评价很高（4.6 分，1600 多条）。点每日现做的派 pie、烤羊肉配菠菜饭、烤鳟鱼、蘑菇。每天 12:00–23:00。<small>人均 €18–25</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li><b>修道院着装</b>：女士必须穿过膝的裙子，肩膀不能露。穿裤子的话门口有免费的围裙裙可以借，套在外面就行。</li>
+      <li>修道院门票每座 €5，<b>只收现金</b>，准备好零钱。</li>
+      <li>卡兰巴卡比雅典冷很多（0–8°C），早晚可能结霜，台阶和石板路注意脚下。</li>
+      <li>出租车不多：让 SkyLoft 房东给一个出租车司机的电话，上山前约好回程时间。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-26" data-headsup="明早 08:30 包车在 SkyLoft 门口接，去雅典机场。今晚收好行李。">
     <header><span class="date">1/26 周二</span><h3>迈泰奥拉全天</h3><span class="stay">🏠 住 SkyLoft</span></header>
     <div class="body"><ol class="tl">
-      <li><time>08:15</time><div><span class="tag tme">我</span>攀岩课集合（顶绳初学者课，约 3–4 小时，以向导通知为准）</div></li>
-      <li><time>10:00</time><div><span class="tag ttwo">同伴</span>睡到自然醒 → 打车去<b>圣史蒂芬修道院</b>（09:30–13:00，几乎没有台阶，走桥直接进）→ 镇上咖啡馆</div></li>
-      <li><time>12:30</time><div><span class="tag t3">三人</span>镇上会合吃午饭</div></li>
-      <li><time>14:00</time><div>圣三一修道院（10:00–16:00，台阶多，量力而行）或 观景台徒步</div></li>
-      <li><time>17:40</time><div>日落 → 晚餐</div></li>
+      <li><time>08:15</time><div><span class="tag tme">我</span>攀岩课集合，约 3–4 小时，以向导通知为准
+        <p>初学者顶绳课：绳子事先架在岩顶，向导在下面保护，失手只会被安全带吊住。见到向导先说 "This is my first time"。</p></div></li>
+      <li><time>10:00</time><div><span class="tag ttwo">同伴</span>睡到自然醒，打车去<b>圣史蒂芬修道院</b>（St Stephen，09:30–13:00）
+        <p>离镇子最近的修道院，现在是修女院。<b>几乎没有台阶</b>，走一座小桥就进去，适合不爬山的同伴。院子里有花园，俯瞰整个卡兰巴卡镇和平原。</p></div></li>
+      <li><time>11:30</time><div><span class="tag ttwo">同伴</span>回镇上，在中心广场附近的咖啡馆等我</div></li>
+      <li><time>12:30</time><div><span class="tag t3">三人</span>会合吃午饭</div></li>
+      <li><time>14:00</time><div>打车去<b>圣三一修道院</b>（Holy Trinity，10:00–16:00）
+        <p>就是电影《007：最高机密》里那座，孤零零立在一根石柱顶上。进门要爬约 140 级台阶。不想爬的人在路边观景台拍外观，这座从外面看最上镜。</p></div></li>
+      <li><time>16:30</time><div>回镇上休息，买明天路上的零食和水</div></li>
+      <li><time>19:00</time><div>晚饭，回去收好行李</div></li>
     </ol>
-    <div class="good">如果攀岩课没开：我上午走 Kalabaka → Holy Trinity 的岩林步道，或三人一起包车 3 小时转全部观景台（约 €60–80）。</div>
-    <div class="note">周二开放：圣史蒂芬、Varlaam（09:00–15:00）、圣三一、Rousanou（到 14:00）、圣尼古拉。大迈泰奥拉周二闭馆。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>午餐 <b>Yamas Taverna</b>（Diogenous 1）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Yamas+Taverna+Kalambaka" target="_blank">📍地图</a><br>镇中心的家常菜馆，每天 12:00–23:00。点慕萨卡 moussaka、希腊沙拉、烤肉串 souvlaki。<small>人均 €15–20</small></li>
+      <li>晚餐 <b>Ambrosia</b>（Ikonomou 2）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Ambrosia+Taverna+Kalambaka" target="_blank">📍地图</a><br>谷歌 4.8 分、3500 多条评价，镇上评分最高的家庭餐馆之一。冬天营业时间先在地图上确认。<small>人均 €15–25</small></li>
+      <li>备选 <b>Panellinion</b>（市政厅中心广场）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Taverna+Panellinion+Kalambaka" target="_blank">📍地图</a><br>1950 年开业，全年营业，冬天在石头装饰的室内用餐。<small>近期评价有好有坏，作为后备</small></li>
+    </ul></div>
+    <div class="good">如果攀岩课没开团：我上午从镇上沿步道徒步上圣三一修道院（约 1 小时，路标清楚），下午三人一起包车 3 小时转遍所有观景台（约 €60–80）。</div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>周二开放：圣史蒂芬、Varlaam（09:00–15:00）、圣三一、Rousanou（到 14:00）、圣尼古拉。<b>大迈泰奥拉周二闭馆</b>。</li>
+      <li>Archontariki 餐馆周二休息，别白跑。</li>
+      <li>攀岩课下雨或岩石结冰会取消，前一天晚上和向导确认。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-27">
     <header><span class="date">1/27 周三</span><h3>包车 → 雅典机场 → 飞圣托里尼</h3><span class="stay">🏠 住 Adastra Coral Suite（费拉）</span></header>
     <div class="body"><ol class="tl">
-      <li><time>08:30</time><div><span class="tag key">关键</span>包车在 SkyLoft 门口接。途经温泉关可请司机停 10 分钟看列奥尼达纪念碑</div></li>
-      <li><time>12:45</time><div>到雅典机场，托运、吃午饭</div></li>
-      <li><time>15:xx</time><div><span class="tag key">关键</span>飞圣托里尼（约 50 分钟）</div></li>
-      <li><time>16:xx</time><div>落地 → 房东接机，15 分钟到费拉</div></li>
-      <li><time>17:50</time><div>入住后去火山口边看<b>第一个圣岛日落</b></div></li>
-      <li><time>晚上</time><div>费拉晚餐，回来泡热水浴缸</div></li>
+      <li><time>08:00</time><div>退房，在镇上面包店买早饭（希腊菠菜派 spanakopita、芝麻面包圈 koulouri）</div></li>
+      <li><time>08:30</time><div><span class="tag key">关键</span>包车在 SkyLoft 门口接，约 4–4.5 小时
+        <p>中途可请司机在<b>温泉关</b>停 10 分钟，看斯巴达王列奥尼达的铜像（电影《斯巴达 300 勇士》的原型）。</p></div></li>
+      <li><time>12:45</time><div>到雅典机场，托运行李，在机场吃午饭</div></li>
+      <li><time>15:xx</time><div><span class="tag key">关键</span>飞圣托里尼，约 50 分钟</div></li>
+      <li><time>16:xx</time><div>落地，房东接机，15 分钟到费拉</div></li>
+      <li><time>17:30</time><div>放下行李就去火山口边，看<b>第一个圣岛日落</b>（约 17:50）
+        <p>费拉镇沿火山口的步道正对火山岛，往北走几分钟就有好位置。</p></div></li>
+      <li><time>19:30</time><div>晚饭，回来泡热水浴缸</div></li>
     </ol>
-    <div class="tip">Adastra 没有一氧化碳报警器：开暖气睡觉时留一点窗缝通风。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>晚餐 <b>Pelican Kipos</b>（费拉中心）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Pelican+Kipos+Fira+Santorini" target="_blank">📍地图</a><br>全年营业的花园餐厅，酒窖很大，冬天当地人都推荐。尝尝圣岛特产：番茄丸子 tomatokeftedes、白茄子、火山白葡萄酒 Assyrtiko。<small>人均 €25–35</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li><b>圣托里尼冬天火山口边的景观餐厅大多关门</b>，开着的集中在费拉镇中心。别照着夏天的攻略找店。</li>
+      <li>Adastra 没有一氧化碳报警器：开暖气睡觉时留一点窗缝。</li>
+      <li>热水浴缸提前请房东加热；晚上风大，出浴缸马上裹浴巾。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-28">
-    <header><span class="date">1/28 周四</span><h3>圣岛：火山口步道 + 伊亚</h3><span class="stay">🏠 住 Adastra Coral Suite</span></header>
+    <header><span class="date">1/28 周四</span><h3>圣岛：火山口步道 + 伊亚日落</h3><span class="stay">🏠 住 Adastra Coral Suite</span></header>
     <div class="body"><ol class="tl">
-      <li><time>上午</time><div>火山口步道：费拉 → Firostefani（约 20 分钟平路）。不爬的人到这里坐公交回，能走的继续到 Imerovigli</div></li>
-      <li><time>午餐</time><div>Imerovigli / 费拉</div></li>
-      <li><time>14:30</time><div>费拉坐公交去<b>伊亚</b>（€2.2 现金，冬季约半小时一班，25 分钟）</div></li>
-      <li><time>17:50</time><div>伊亚城堡废墟看日落</div></li>
-      <li><time>19:00</time><div>公交回费拉（末班约 21:00，出发前看站牌确认）</div></li>
-    </ol></div>
+      <li><time>09:30</time><div><b>火山口步道</b>：费拉 → Firostefani → Imerovigli
+        <p>沿着悬崖边的石板路往北走，一路是白房子、蓝顶教堂和火山口全景。费拉到 Firostefani 约 20 分钟，基本平路；不爬的同伴走到 Firostefani 就在咖啡馆坐着等或坐公交回费拉。能走的继续 30 分钟到 Imerovigli，看 <b>Skaros 岩</b>（中世纪城堡遗址，从远处看就很壮观，下到岩上要走很多台阶，可不去）。</p></div></li>
+      <li><time>11:30</time><div>在 Imerovigli 吃点东西，然后打车或坐公交回费拉（约 10 分钟）</div></li>
+      <li><time>12:30</time><div>费拉公交总站坐车去<b>伊亚</b>（€2.2 现金，约 25 分钟，冬季约半小时一班）</div></li>
+      <li><time>13:15</time><div>伊亚吃午饭</div></li>
+      <li><time>14:30</time><div>逛伊亚
+        <p>主街 Nikolaou Nomikou 是一条大理石步行街，两边是画廊和小店（冬天关一部分）。可以去 Atlantis 书店（世界最美书店之一，冬天营业时间不定）、蓝顶教堂、下到 Ammoudi 渔港（约 300 级台阶，不爬的人跳过）。</p></div></li>
+      <li><time>17:15</time><div>到伊亚<b>城堡遗址</b>占位看日落（约 17:50）。冬天人很少，不用像夏天那样提前两小时</div></li>
+      <li><time>18:30</time><div>晚饭，然后坐公交回费拉（末班约 21:00，到站后先看站牌确认）</div></li>
+    </ol>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>小吃 <b>Ilios Bakery</b>（Imerovigli）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Ilios+Bakery+Imerovigli" target="_blank">📍地图</a><br>冬天也营业的面包店，买三明治、派和咖啡。</li>
+      <li>午餐 <b>Roka</b>（伊亚）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Roka+Oia+Santorini" target="_blank">📍地图</a><br>冬天坚持营业的老字号，冬季 12:30–19:30，周一休息（今天周四正常）。点慢炖羊肉、烤章鱼、fava 豆泥。<small>人均 €25–35</small></li>
+      <li>晚餐 <b>Lotza</b>（伊亚火山口边）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Lotza+Oia+Santorini" target="_blank">📍地图</a><br>看完日落就近吃，不用订位直接去。或回费拉吃 <b>Triana</b> / <b>Ouzeri</b>（都在费拉中心，冬天营业）。<small>人均 €20–30</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>步道靠悬崖的一侧有些地方没有护栏，风大时别站太靠边拍照。</li>
+      <li>伊亚冬天很安静，很多店关门，正常现象。</li>
+      <li>公交只收现金，上车买票，准备好零钱。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-29" data-headsup="明天上午 10:30 左右的航班回雅典，提前约 1.5 小时到圣岛机场（打车约 €20–25，或请房东送）。">
-    <header><span class="date">1/29 周五</span><h3>圣岛：南部考古线</h3><span class="stay">🏠 住 Adastra Coral Suite</span></header>
+    <header><span class="date">1/29 周五</span><h3>圣岛：史前遗址 + 博物馆</h3><span class="stay">🏠 住 Adastra Coral Suite</span></header>
     <div class="body"><ol class="tl">
-      <li><time>10:00</time><div>费拉坐公交去 <b>Akrotiri 史前遗址</b>（「希腊庞贝」，有顶棚，全平路，08:30–15:30）</div></li>
-      <li><time>12:00</time><div>步行几分钟到红沙滩观景台</div></li>
-      <li><time>午餐</time><div>Akrotiri 海边小馆</div></li>
-      <li><time>下午</time><div>回费拉：史前圣托里尼博物馆（到 15:30）或打车去 Santo Wines 酒庄对着火山口喝一杯</div></li>
-      <li><time>晚上</time><div>最后一晚，收行李</div></li>
+      <li><time>10:00</time><div>费拉坐公交去 Akrotiri，约 20 分钟</div></li>
+      <li><time>10:30</time><div><b>Akrotiri 史前遗址</b>（08:30–15:30），约 1.5 小时
+        <p>3600 年前被火山灰整个埋住的青铜时代城市，被叫作"希腊庞贝"。保存了两三层高的楼房、陶罐、街道。整个遗址在大顶棚下面，全程平路木栈道，下雨也不怕，三人都能逛。</p></div></li>
+      <li><time>12:15</time><div>步行几分钟到<b>红沙滩观景台</b>，看红色火山岩悬崖和海</div></li>
+      <li><time>12:45</time><div>午饭（见下）</div></li>
+      <li><time>14:30</time><div>坐公交回费拉，去<b>史前圣托里尼博物馆</b>（到 15:30，周二闭馆，今天正常）
+        <p>Akrotiri 出土的原件都在这里：色彩鲜艳的壁画（猴子、燕子、渔夫）、金山羊雕像。上午看遗址、下午看文物，正好连起来。</p></div></li>
+      <li><time>16:30</time><div>自由时间：费拉逛街买纪念品，或打车去 Santo Wines 酒庄对着火山口喝一杯（冬季营业先电话确认）</div></li>
+      <li><time>19:00</time><div>最后一晚晚饭，回去收行李</div></li>
     </ol>
-    <div class="note">冬天没有火山游船，网上攻略里的游船、Ancient Thera（12–2 月关闭）都不用考虑。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>午餐 <b>Melina's Tavern</b>（Akrotiri）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Melina+Tavern+Akrotiri+Santorini" target="_blank">📍地图</a><br>当地人确认冬季营业的海边小馆，吃海鲜和家常菜。<small>人均 €20–30</small></li>
+      <li>晚餐 <b>Triana</b> 或 <b>Ouzeri</b>（都在费拉中心）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Ouzeri+Fira+Santorini" target="_blank">📍地图</a><br>冬季营业，传统希腊菜，Ouzeri 适合点一桌小菜分享。<small>人均 €20–30</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li><b>红沙滩只在观景台看，不要下到沙滩</b>：悬崖有落石危险，官方长期警告。</li>
+      <li>冬天没有火山游船；Ancient Thera 古城 12–2 月关闭。网上攻略里这两项都跳过。</li>
+      <li>今晚把明天机场的车约好。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-30">
-    <header><span class="date">1/30 周六</span><h3>回雅典</h3><span class="stay">🏠 住 Brand new 2 bdrm apt（Koukaki）</span></header>
+    <header><span class="date">1/30 周六</span><h3>回雅典：古市集 + 夜景</h3><span class="stay">🏠 住 Brand new 2 bdrm apt（Koukaki）</span></header>
     <div class="body"><ol class="tl">
-      <li><time>10:30</time><div>圣岛起飞 → 11:15 到雅典</div></li>
-      <li><time>12:30</time><div>地铁到 Koukaki，放行李，午餐</div></li>
-      <li><time>下午</time><div>古阿哥拉 + 哈德良图书馆（冬季约 17:00 关）或 Plaka 补买纪念品</div></li>
-      <li><time>傍晚</time><div><b>利卡维多斯山缆车</b>上山看雅典夜景（坐缆车，不用爬）</div></li>
-    </ol></div>
+      <li><time>10:30</time><div>圣岛起飞，11:15 到雅典</div></li>
+      <li><time>12:30</time><div>地铁到 Koukaki（M3 → Syntagma 换 M2 → Syngrou-Fix 或 Akropoli），放行李，吃午饭</div></li>
+      <li><time>14:00</time><div><b>古市集</b>（Ancient Agora）+ <b>哈德良图书馆</b>
+        <p>古希腊人的市中心，苏格拉底当年在这里和人辩论。必看保存最完整的<b>赫菲斯托斯神庙</b>（比帕特农神庙完整得多），以及重建的阿塔洛斯柱廊（里面是小博物馆）。冬季约 17:00 关门。</p></div></li>
+      <li><time>16:00</time><div>Ermou 步行街和 Plaka 买纪念品（<b>今天周六商店开门，明天周日关门</b>）
+        <p>值得买：橄榄油护肤品、希腊蜂蜜、开心果、蓝眼睛护身符、手工皮凉鞋。</p></div></li>
+      <li><time>17:30</time><div>打车到 Kolonaki 区，坐<b>利卡维多斯山缆车</b>上山（往返约 €10），看日落和雅典夜景
+        <p>雅典最高点，卫城、整个城市和远处的海一览无余。缆车在山体隧道里走，不用爬。</p></div></li>
+      <li><time>19:30</time><div>回 Koukaki 吃晚饭</div></li>
+    </ol>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>午餐 <b>Lithos</b>（Karyatidon 3，Koukaki）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Lithos+Karyatidon+3+Athens" target="_blank">📍地图</a><br>街坊小酒馆，实在不贵。<small>人均 €18–28</small></li>
+      <li>晚餐 <b>Mani Mani</b>（Falirou 10，Koukaki）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mani+Mani+Falirou+10+Athens" target="_blank">📍地图</a><br>做伯罗奔尼撒半岛马尼地区的菜，和一般雅典菜单不一样，口碑很好。<b>周六晚上提前订位</b>。<small>人均 €30–45</small></li>
+      <li>备选 <b>Thomas 1971</b>（Dimitrakopoulou 18-22，Koukaki）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Thomas+1971+Tavern+Koukaki" target="_blank">📍地图</a><br>1971 年开业，自己烤酸种面包，点 soutzoukakia 炖肉丸配烤土豆泥。</li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>纪念品今天买完：明天周日大部分商店关门，后天我一早就走。</li>
+      <li>利卡维多斯山顶风很大，比山下冷好几度。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-01-31" data-headsup="明早 09:00 我出门去机场，11:50 飞巴塞罗那。今晚收好行李。">
-    <header><span class="date">1/31 周日</span><h3>二选一</h3><span class="stay">🏠 住 Koukaki 公寓</span></header>
+    <header><span class="date">1/31 周日</span><h3>二选一 + 告别晚餐</h3><span class="stay">🏠 住 Koukaki 公寓</span></header>
     <div class="body"><ol class="tl">
-      <li><time>A</time><div><b>纳夫普利翁一日游</b>：KTEL 大巴约 2 小时 15 分。小镇平坦好逛，Palamidi 城堡可以打车上去（约 €5）</div></li>
-      <li><time>B</time><div><b>雅典休闲日</b>：Monastiraki 周日跳蚤市场 + Ermou 街购物 + 咖啡馆（中央市场周日关门）</div></li>
-      <li><time>晚上</time><div>三人告别晚餐 🍷</div></li>
+      <li><time>A</time><div><b>纳夫普利翁一日游</b>（天气好时选）
+        <p>希腊独立后的第一个首都，海边威尼斯风格老城，石板路平坦好走。KTEL 大巴从 Kifissos 车站出发，约 2 小时 15 分。看海上小城堡 Bourtzi，能爬的人上 <b>Palamidi 城堡</b>（999 级台阶），不爬的打车上去（约 €5）。</p></div></li>
+      <li><time>B</time><div><b>雅典慢逛</b>（下雨或累了时选）
+        <p>上午 Monastiraki <b>周日跳蚤市场</b>（Avissinias 广场一带最热闹），然后爬到卫城脚下的 <b>Anafiotika</b> 小村：白房子、蓝窗户，像是圣托里尼搬到了雅典城里。下午去国家花园和宪法广场散步，咖啡馆坐坐。</p></div></li>
+      <li><time>19:30</time><div>三人<b>告别晚餐</b> 🍷</div></li>
     </ol>
-    <div class="note">天气好选 A，下雨或累了选 B。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>告别晚餐 <b>Strofi</b>（Rovertou Galli 25）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Strofi+Rovertou+Galli+25+Athens" target="_blank">📍地图</a><br>屋顶露台正对着亮灯的卫城，是最适合告别的一顿。<b>提前订靠窗 / 露台位</b>。<small>人均 €40–60</small></li>
+      <li>B 方案的午餐 <b>Karamanlidika tou Fani</b>（Sokratous 1）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Karamanlidika+tou+Fani+Athens" target="_blank">📍地图</a><br>熟食店加餐馆，小亚细亚风味的风干牛肉 pastirma、辣肠 soutzouk、各种奶酪拼盘。周日营业先在地图上确认。<small>人均 €25–35</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>选纳夫普利翁要先查周日大巴班次（ktelargolida.gr），周日班次少，<b>回程末班车一定要赶上</b>。</li>
+      <li>今天中央市场和大部分商店关门。</li>
+      <li>晚上我收好行李，订好明早的出租车。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-02-01" data-headsup="同伴：明天 10:00 出门去机场（13 点多的航班）。">
     <header><span class="date">2/1 周一</span><h3>分头行动</h3><span class="stay">🏠 同伴住 Koukaki · 我住巴塞罗那</span></header>
     <div class="body"><ol class="tl">
-      <li><time>09:00</time><div><span class="tag tme">我</span>出门打车去机场（市区固定价约 €40）或坐地铁（约 1 小时）</div></li>
-      <li><time>11:50</time><div><span class="tag tme">我</span>飞巴塞罗那 → 当地时间约 14:10 到（西班牙比希腊慢 1 小时）</div></li>
-      <li><time>全天</time><div><span class="tag ttwo">同伴</span>自由日：苏尼翁海角波塞冬神庙半日团，或贝纳基博物馆 + 海滨电车</div></li>
-    </ol></div>
+      <li><time>09:00</time><div><span class="tag tme">我</span>出门。打车去机场白天固定价约 €40，地铁约 1 小时 €9</div></li>
+      <li><time>10:00</time><div><span class="tag ttwo">同伴</span>中央市场（Varvakios，周一到周六上午）逛肉铺、鱼铺和香料店，然后吃午饭</div></li>
+      <li><time>11:50</time><div><span class="tag tme">我</span>飞巴塞罗那，当地时间约 14:10 到（西班牙比希腊慢 1 小时）</div></li>
+      <li><time>14:00</time><div><span class="tag ttwo">同伴</span>下午选一个：<b>苏尼翁海角波塞冬神庙</b>日落半日团（悬崖上的神庙看爱琴海日落），或 Ermou 街购物 + 国家花园散步</div></li>
+      <li><time>14:45</time><div><span class="tag tme">我</span>坐 <b>Aerobús</b> 机场大巴到加泰罗尼亚广场（约 35 分钟），入住</div></li>
+      <li><time>17:30</time><div><span class="tag tme">我</span><b>格拉西亚大道</b>散步
+        <p>巴特罗之家（骨头阳台、龙鳞屋顶）和米拉之家（波浪形石头外墙）都在这条街上，傍晚亮灯后看外观最好看。今天只看外观，不进去。</p></div></li>
+    </ol>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li><span class="tag ttwo">同伴</span>午餐 <b>Diporto</b>（Sokratous 9，中央市场旁）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Diporto+Sokratous+9+Athens" target="_blank">📍地图</a><br>1887 年开到现在的地下室小馆，没招牌、没菜单，每天只做四五样菜，酒从木桶里打。<b>只开工作日中午</b>，今天正好。<small>人均 €15–18</small></li>
+      <li><span class="tag tme">我</span>晚餐 <b>Cervecería Catalana</b>（Mallorca 236）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Cerveceria+Catalana+Barcelona" target="_blank">📍地图</a><br>巴塞罗那最受欢迎的 tapas 店之一，一个人坐吧台最方便。点火腿、蒜香虾、炸小青椒 pimientos de padrón、番茄面包。不能订位，19:30 前去少排队。<small>人均 €25–35</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>西班牙人吃晚饭很晚（21:00 以后），19:30 去餐厅人少。</li>
+      <li>格拉西亚大道和加泰罗尼亚广场扒手很多，一个人更要把包背在前面。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-02-02">
     <header><span class="date">2/2 周二</span><h3>同伴回国 · 我登蒙塞拉特山</h3><span class="stay">🏠 我住巴塞罗那</span></header>
     <div class="body"><ol class="tl">
-      <li><time>08:36</time><div><span class="tag tme">我</span>西班牙广场坐 FGC R5 火车（买 Trans Montserrat 联票，含往返 + 登山轨道），约 10:00 到山上</div></li>
-      <li><time>10:00</time><div><span class="tag ttwo">同伴</span>出门去机场，10:45 前到，13 点多航班回国 ✈️</div></li>
-      <li><time>10:15</time><div><span class="tag tme">我</span>坐 Sant Joan 缆车上山 → 徒步到 <b>Sant Jeroni 顶峰</b>（1,236 m，往返约 2.5–3 小时，路标清楚）</div></li>
-      <li><time>13:30</time><div>下山午餐 → 修道院大教堂看黑圣母</div></li>
-      <li><time>16:00</time><div>火车回市区，约 17:30 到</div></li>
+      <li><time>08:36</time><div><span class="tag tme">我</span>西班牙广场站坐 FGC 的 <b>R5</b> 线火车
+        <p>在售票机买 <b>Trans Montserrat 联票</b>（含往返火车、齿轨小火车、山上两条缆车）。在 Monistrol de Montserrat 站换齿轨小火车上山，约 10:00 到修道院。</p></div></li>
+      <li><time>10:00</time><div><span class="tag ttwo">同伴</span>出门去机场，10:45 前到，13 点多的航班回国 ✈️</div></li>
+      <li><time>10:15</time><div><span class="tag tme">我</span>坐 Sant Joan 缆车上山，徒步到 <b>Sant Jeroni 顶峰</b>（1,236 m）
+        <p>蒙塞拉特是一整座锯齿状的砾岩山，山顶能看到比利牛斯山和海。从缆车上站到顶峰往返约 2.5–3 小时，路宽、路标清楚，一个人走也安全。</p></div></li>
+      <li><time>13:30</time><div><span class="tag tme">我</span>回修道院，午饭</div></li>
+      <li><time>14:30</time><div><span class="tag tme">我</span>参观<b>修道院大教堂</b>，排队上楼摸一下<b>黑圣母像</b>（加泰罗尼亚的守护神）</div></li>
+      <li><time>16:00</time><div><span class="tag tme">我</span>坐火车回市区，约 17:30 到</div></li>
     </ol>
-    <div class="tip">山顶比市区冷 8–10°C，按 0°C 穿；带水和零食。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>午餐：修道院广场的自助餐厅或咖啡馆，选择不多。<b>建议早上买个三明治带上山</b>，在山顶吃。</li>
+      <li>晚餐 <b>Bar Cañete</b>（Unió 17，靠近兰布拉大道）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Bar+Canete+Barcelona" target="_blank">📍地图</a><br>高水准的 tapas 吧，一个人坐吧台看厨师做菜。周一到周六 13:00–24:00，<b>建议提前订</b>。<small>人均 €45–60，偏贵</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li><b>Sant Joan 缆车冬天常有检修停运</b>，前一天在 montserratvisita.com 查。停运的话从修道院走 Sant Joan 步道上去（多爬约 1 小时、比较陡），联票里的缆车费可以选不含的版本。</li>
+      <li>山顶比市区冷 8–10°C，按 0°C 穿；带 1 升水和零食。</li>
+      <li>FGC 火车每小时一班（:36 发车），赶不上就等下一班，回程末班车时间上山后先确认。</li>
+    </ul></div></div>
   </article>
 
   <div class="leg">—— 巴塞罗那 · 我一个人 ——</div>
@@ -360,32 +517,55 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
   <article class="day" data-date="2027-02-03">
     <header><span class="date">2/3 周三</span><h3>高迪日</h3><span class="stay">🏠 住巴塞罗那</span></header>
     <div class="body"><ol class="tl">
-      <li><time>09:15</time><div><span class="tag key">关键</span><b>圣家堂</b>（已订时段），约 2–2.5 小时</div></li>
-      <li><time>午餐</time><div>Gràcia 区</div></li>
-      <li><time>15:30</time><div><span class="tag key">关键</span><b>桂尔公园</b>（已订时段）</div></li>
-      <li><time>17:30</time><div>Bunkers del Carmel 观景台看全城日落（免费）</div></li>
-      <li><time>晚上</time><div>音乐宫演出 或 Born 区弗拉门戈</div></li>
+      <li><time>09:15</time><div><span class="tag key">关键</span><b>圣家堂</b>（已订时段），约 2–2.5 小时
+        <p>高迪设计、修了 140 多年还没完工的大教堂。进去先在中间站一会儿：柱子像树林一样分叉，彩色玻璃把光投成蓝绿和橙红。上午东侧的蓝绿色玻璃最亮。记得看东面的"诞生立面"和西面的"受难立面"，风格完全不同。用官方语音导览（有中文）。</p></div></li>
+      <li><time>12:00</time><div>附近吃午饭，然后去 Gràcia 区随便逛逛</div></li>
+      <li><time>15:30</time><div><span class="tag key">关键</span><b>桂尔公园</b>（已订时段），约 1.5 小时
+        <p>马赛克蜥蜴、蛇形长椅、姜饼屋一样的门房。坐地铁 L3 到 Vallcarca，再坐户外扶梯上山，从后门进比较省力。</p></div></li>
+      <li><time>17:30</time><div>打车约 10 分钟到 <b>Bunkers del Carmel</b> 观景台（免费）
+        <p>西班牙内战时的防空炮台遗址，360 度俯瞰全城，圣家堂和海都看得到。日落约 18:10，本地年轻人带着啤酒在这里看日落。</p></div></li>
+      <li><time>19:30</time><div>下山去 Born 区吃晚饭；有演出就去加泰罗尼亚音乐宫，或 Born 区看一场弗拉门戈</div></li>
     </ol>
-    <div class="note">2/1 傍晚已顺路看过格拉西亚大道上巴特罗之家、米拉之家的外观。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>午餐 <b>El Glop Gaudí</b>（圣家堂附近）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=El+Glop+Gaudi+Barcelona" target="_blank">📍地图</a><br>传统加泰罗尼亚菜，离圣家堂几步路。<small>人均 €20–30</small></li>
+      <li>晚餐 <b>El Xampanyet</b>（Montcada 22，Born 区，毕加索博物馆旁）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=El+Xampanyet+Barcelona" target="_blank">📍地图</a><br>1929 年开业的老酒吧，喝自家的粉红起泡酒，配腌凤尾鱼、火腿。站着吃，人多热闹。周三晚 19:00–23:00。<small>人均 €20–30</small></li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>圣家堂登塔下来是很窄的螺旋楼梯，背包要小；入场有安检。</li>
+      <li>Bunkers 没有灯也没有商店，天黑后跟着人群一起下山，别一个人在暗处逗留。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-02-04" data-headsup="明早 08:15 出门，08:30 坐 Aerobús 去机场，11:30 的航班。先查好是 T1 还是 T2。">
     <header><span class="date">2/4 周四</span><h3>老城 + 烤大葱 + 狂欢节开幕</h3><span class="stay">🏠 住巴塞罗那</span></header>
     <div class="body"><ol class="tl">
-      <li><time>上午</time><div>哥特区、Born 区随便走，海洋圣母圣殿；毕加索博物馆</div></li>
-      <li><time>午餐</time><div><b>烤大葱 calçots</b>（加泰罗尼亚冬季限定，蘸 romesco 酱）</div></li>
-      <li><time>下午</time><div>Boqueria 市场、Sant Antoni 区咖啡馆</div></li>
-      <li><time>晚上</time><div>🎭 <b>狂欢节开幕夜</b>（Dijous Gras），老城有巡游和变装人群。<b>今晚收好行李</b></div></li>
+      <li><time>09:00</time><div>早餐：热巧克力配油条 churros（见下）</div></li>
+      <li><time>10:00</time><div><b>哥特区</b>步行
+        <p>巴塞罗那大教堂（可以坐电梯上屋顶）→ 圣菲利普内里广场（墙上还留着内战时的弹孔）→ 小巷里的罗马城墙遗迹。</p></div></li>
+      <li><time>11:30</time><div>走到 Born 区：<b>海洋圣母圣殿</b>（加泰罗尼亚哥特式，很高很空灵），然后看毕加索博物馆或在小巷里逛设计小店</div></li>
+      <li><time>13:30</time><div><b>烤大葱午餐</b>（见下）</div></li>
+      <li><time>16:00</time><div><b>Boqueria 市场</b>（周一到周六开，下午人少一些），买火腿、果干当手信</div></li>
+      <li><time>晚上</time><div>🎭 <b>狂欢节开幕夜</b>（Dijous Gras，"肥美星期四"）
+        <p>狂欢之王进城，老城有巡游，满街是变装的人。具体路线出发前一周查 barcelona.cat/carnaval。玩完回去<b>收好行李</b>。</p></div></li>
     </ol>
-    <div class="alert">人多的地方扒手最多：包斜挎在胸前，手机不离手。</div></div>
+    <div class="blk eat"><h4>🍽 吃饭</h4><ul>
+      <li>早餐 <b>Granja La Pallaresa</b>（Petritxol 11）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Granja+La+Pallaresa+Barcelona" target="_blank">📍地图</a><br>老牌热巧克力店，巧克力浓到能立住勺子，配 churros 蘸着吃。<small>€6–8</small></li>
+      <li>烤大葱 <b>Bodega Joan</b>（Rosselló 164，Eixample）<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Bodega+Joan+Rossello+164+Barcelona" target="_blank">📍地图</a><br>市中心就能吃的烤大葱套餐 €34.90：10 根炭烤大葱蘸 romesco 酱、烤肉拼盘、焦糖布丁、一杯酒。每天营业。<b>提前一天电话订位（+34 932 204 756），说明一个人</b>。</li>
+      <li>备选 <b>El Glop Gràcia</b><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Taverna+El+Glop+Gracia+Barcelona" target="_blank">📍地图</a><br>每天 11:00–01:00，可以单点烤大葱，一个人吃更灵活。</li>
+    </ul></div>
+    <div class="blk warn"><h4>⚠️ 注意</h4><ul>
+      <li>烤大葱的吃法：捏住根部，把烧黑的外皮往下撸掉，蘸酱，仰头整根放进嘴里。很脏，店家会给围兜，别穿浅色衣服。</li>
+      <li>狂欢节人挤人，是扒手最活跃的时候：只带手机和一张卡，护照留在住处。</li>
+      <li>Boqueria 门口那些摊位最贵，往市场里面走价格正常。</li>
+    </ul></div></div>
   </article>
 
   <article class="day" data-date="2027-02-05">
     <header><span class="date">2/5 周五</span><h3>回家</h3><span class="stay">✈️ 11:30 巴塞罗那 → 香港</span></header>
     <div class="body"><ol class="tl">
       <li><time>08:15</time><div>退房出门</div></li>
-      <li><time>08:30</time><div>加泰罗尼亚广场坐 Aerobús（注意 T1 / T2 是不同线路），约 35 分钟</div></li>
-      <li><time>09:15</time><div>到机场，退税（如有）、托运</div></li>
+      <li><time>08:30</time><div>加泰罗尼亚广场坐 Aerobús：<b>A1 去 T1 航站楼，A2 去 T2</b>，别坐错，约 35 分钟</div></li>
+      <li><time>09:15</time><div>到机场。有退税单的先去退税机（DIVA）扫码，再托运</div></li>
       <li><time>11:30</time><div>起飞回家 🏠</div></li>
     </ol></div>
   </article>
@@ -464,7 +644,7 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
 </section>
 
 <footer>
-  祝旅途顺利 🌊 · 最后更新 2026-11-27<br>
+  祝旅途顺利 🌊 · 最后更新 2026-11-27（行程细化版）<br>
   <button class="lnk" id="reset" type="button">清空本机勾选记录</button>
 </footer>
 </div>
