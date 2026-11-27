@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>希腊三人行 + 巴塞罗那 · 2027 寒假</title>
+<meta name="description" content="1/23–2/5 行程、待办清单、交通住宿一页看完">
+<style>
+:root{
+  --blue:#1d5ea8;--blue-d:#123f73;--blue-l:#e8f0fa;--sand:#f6efe3;--ink:#1f2933;--mute:#66727f;
+  --line:#e3e8ee;--red:#c8372d;--red-l:#fdecea;--amber:#b7791f;--amber-l:#fdf5e6;--green:#2f855a;--green-l:#e9f6ef;
+  --purple:#6b46c1;--radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:58px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#f4f6f9;line-height:1.6;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--blue);word-break:break-all}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 60px}
+.hero{background:linear-gradient(160deg,#1d5ea8 0%,#2a7bd1 60%,#5aa0e6 100%);color:#fff;padding:28px 18px 22px;text-align:center}
+.hero h1{margin:0 0 4px;font-size:24px;letter-spacing:1px}
+.hero .sub{opacity:.9;font-size:14px}
+.count{margin:16px auto 0;display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:8px 18px;font-size:15px}
+.count b{font-size:26px;margin:0 4px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav a{flex:1 0 auto;padding:13px 14px;text-align:center;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+nav a:active{background:var(--blue-l)}
+h2{font-size:20px;margin:30px 0 12px;padding-left:10px;border-left:4px solid var(--blue)}
+h2 small{font-weight:normal;color:var(--mute);font-size:13px;margin-left:6px}
+.card{background:#fff;border-radius:var(--radius);padding:16px;margin:12px 0;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.note{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-right:4px;vertical-align:1px;white-space:nowrap}
+.t3{background:var(--blue-l);color:var(--blue-d)}
+.tme{background:#efe9fb;color:var(--purple)}
+.ttwo{background:var(--green-l);color:var(--green)}
+.key{background:var(--red-l);color:var(--red);font-weight:600}
+.tsoon{background:var(--amber-l);color:var(--amber);font-weight:600}
+.alert{background:var(--red-l);border-left:4px solid var(--red);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.tip{background:var(--amber-l);border-left:4px solid var(--amber);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.good{background:var(--green-l);border-left:4px solid var(--green);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+
+/* today */
+#today .card{border:2px solid var(--blue)}
+#today h3{margin:0 0 8px;font-size:18px}
+
+/* todos */
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.group-title{font-weight:700;margin:20px 0 6px;color:var(--blue-d)}
+ul.todos{list-style:none;margin:0;padding:0}
+.todo{background:#fff;border-radius:12px;margin:8px 0;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:4px solid var(--line)}
+.todo label{display:flex;gap:12px;padding:12px 14px;cursor:pointer}
+.todo input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--green)}
+.todo b{display:block;font-size:16px}
+.todo p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.todo .due{font-size:12px;font-weight:600;margin-left:4px;white-space:nowrap}
+.todo.overdue{border-left-color:var(--red)}.todo.overdue .due{color:var(--red)}
+.todo.soon{border-left-color:var(--amber)}.todo.soon .due{color:var(--amber)}
+.todo.done{opacity:.55;border-left-color:var(--green)}.todo.done b{text-decoration:line-through}
+.todo.done .due{color:var(--green)}
+pre.tpl{white-space:pre-wrap;background:#f4f6f9;border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0 0;font-family:inherit;color:var(--ink)}
+
+/* days */
+.day{background:#fff;border-radius:var(--radius);margin:14px 0;box-shadow:0 1px 3px rgba(16,24,40,.06);overflow:hidden}
+.day>header{padding:12px 16px;background:var(--sand);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.day>header .date{font-weight:700;color:var(--blue-d);font-size:17px}
+.day>header h3{margin:0;font-size:17px;flex:1 1 auto}
+.day>header .stay{font-size:13px;color:var(--mute);width:100%}
+.day .body{padding:6px 16px 12px}
+.day.is-today{outline:3px solid var(--blue)}
+.day.is-today>header{background:var(--blue);}
+.day.is-today>header *{color:#fff!important}
+.day.past{opacity:.6}
+ol.tl{list-style:none;margin:0;padding:0}
+ol.tl li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+ol.tl li:last-child{border-bottom:0}
+ol.tl time{flex:0 0 54px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.leg{font-weight:700;margin:22px 0 4px;color:var(--mute);font-size:14px;letter-spacing:1px}
+
+/* info */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;white-space:nowrap}
+dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0;color:var(--ink);font-size:15px}
+.tel{font-size:18px;font-weight:700}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:40px}
+button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🇬🇷 希腊三人行 + 🇪🇸 巴塞罗那</h1>
+  <div class="sub">2027 年 1 月 23 日 – 2 月 5 日 · 雅典 · 迈泰奥拉 · 圣托里尼 · 巴塞罗那</div>
+  <div class="count" id="count">距离出发还有 <b>…</b> 天</div>
+</div>
+
+<nav>
+  <a href="#today">今天</a>
+  <a href="#todo">提前要办</a>
+  <a href="#plan">每日行程</a>
+  <a href="#info">住宿交通</a>
+  <a href="#tips">须知</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ===== 今天 ===== -->
+<section id="today">
+  <h2>今天看这里</h2>
+  <div class="card" id="todayBox">
+    <p class="note">（打开网页时会自动显示：出发前 = 最紧急的待办；旅途中 = 当天行程和明天的提醒。）</p>
+  </div>
+</section>
+
+<!-- ===== 待办 ===== -->
+<section id="todo">
+  <h2>提前要办<small>勾选只保存在你自己的手机上</small></h2>
+  <div class="card">
+    <div>已完成 <b id="doneN">0</b> / <b id="allN">0</b></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="note">红色 = 已过建议截止日；橙色 = 7 天内到期。<span class="tag t3">三人</span>大家一起；<span class="tag tme">我</span>只是我；<span class="tag ttwo">同伴</span>两位同伴。</div>
+  </div>
+
+  <div class="group-title">🔥 现在（11 月底）</div>
+  <ul class="todos">
+    <li class="todo" data-id="fly27" data-due="2026-11-30"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>买 1/27 雅典 → 圣托里尼机票<span class="due"></span></b>
+      <p>首选 15 点多那班，17 点多那班保底。买票时就加上 20kg 托运行李（€25–35/人/段，比机场补便宜）。<a href="https://www.aegeanair.com" target="_blank">Aegean</a> · <a href="https://www.skyexpress.gr" target="_blank">Sky Express</a></p>
+    </div></label></li>
+    <li class="todo" data-id="fly30" data-due="2026-11-30"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>买 1/30 圣托里尼 → 雅典机票<span class="due"></span></b>
+      <p>选上午 10:30 左右那班（约 11:15 到），中午正好去 Koukaki 公寓放行李。同样加托运行李。</p>
+    </div></label></li>
+    <li class="todo" data-id="hosts" data-due="2026-12-03"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>给四个房东发消息<span class="due"></span></b>
+      <p>① Sky &amp; Stone：两位同伴 1/23 上午 9:30 左右到，能否先放行李。<br>
+      ② SkyLoft：1/25 约 12:45 到；顺便问 1/27 早上 8:30 包车到雅典机场的报价（3 人 + 3 件大行李）。<br>
+      ③ Adastra Coral：告知 1/27 航班到达时间，订接机（约 €20–25），请提前加热热水浴缸。<br>
+      ④ Koukaki 公寓：1/30 约 12:30 到，能否先放行李。</p>
+    </div></label></li>
+    <li class="todo" data-id="bcnstay" data-due="2026-12-05"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>订巴塞罗那住宿（2/1–2/5，4 晚）<span class="due"></span></b>
+      <p>区域首选 Gràcia 或 Eixample 右区，避开兰布拉大道沿线和 Raval 深处。一个人优先选有前台的青旅女生间或小酒店。</p>
+    </div></label></li>
+    <li class="todo" data-id="climb" data-due="2026-12-05"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>问迈泰奥拉攀岩课 1/26 有没有团<span class="due"></span></b>
+      <p>初学者顶绳课约 €60，3–4 小时，需散客能拼团。<a href="https://visitmeteora.travel/tour/meteora-rock-climbing/" target="_blank">Visit Meteora</a> · <a href="https://www.discovergreece.com/activities-tours/meteora-rock-climbing-beginners" target="_blank">Trekking Hellas</a>。可直接复制：</p>
+      <pre class="tpl">Hi! I'd like to join a beginner rock climbing session on Tuesday, January 26, 2027. I'm one person with no climbing experience. Is there a session running that day, and can a solo traveller join? What time do we meet in winter? Thank you!</pre>
+    </div></label></li>
+  </ul>
+
+  <div class="group-title">📅 12 月</div>
+  <ul class="todos">
+    <li class="todo" data-id="visa" data-due="2026-12-10"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>确认申根签证已办妥 / 在办<span class="due"></span></b>
+      <p>护照有效期需超过回程日 3 个月以上。签证、护照首页、机票行程单、所有住宿订单都存一份手机离线版。</p>
+    </div></label></li>
+    <li class="todo" data-id="train" data-due="2026-12-15"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>买 1/25 雅典 → 卡兰巴卡火车票<span class="due"></span></b>
+      <p><a href="https://www.hellenictrain.gr" target="_blank">hellenictrain.gr</a> 或 Hellenic Train App 搜 Athens → Kalampaka，选 <b>06:58</b> 那班（到 Paleofarsalos 换大巴，12:30 到，一张票到底）。如果搜不到 1 月的班次，是还没放票，隔几天再刷。</p>
+    </div></label></li>
+    <li class="todo" data-id="sagrada" data-due="2026-12-20"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>订圣家堂门票（2/3 上午 9 点多）<span class="due"></span></b>
+      <p>只在官网买：<a href="https://sagradafamilia.org" target="_blank">sagradafamilia.org</a>。想登塔就买含塔楼的票。</p>
+    </div></label></li>
+    <li class="todo" data-id="guell" data-due="2026-12-20"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>订桂尔公园门票（2/3 15:30）<span class="due"></span></b>
+      <p>官网：<a href="https://parkguell.barcelona" target="_blank">parkguell.barcelona</a>，按时段入场。</p>
+    </div></label></li>
+  </ul>
+
+  <div class="group-title">📅 1 月上旬（出发前 2 周）</div>
+  <ul class="todos">
+    <li class="todo" data-id="charter" data-due="2027-01-09"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>订 1/27 包车：卡兰巴卡 → 雅典机场<span class="due"></span></b>
+      <p>08:30 从 SkyLoft 门口出发，约 4–4.5 小时直达机场。拿房东报价和 <a href="https://daytrip.com/en/transfers/meteora-gr/athens-gr" target="_blank">Daytrip</a> 比，谁低订谁。合理价格区间 €280–470 / 车。</p>
+    </div></label></li>
+    <li class="todo" data-id="acro" data-due="2027-01-09"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>买卫城门票（1/24 早上 08:00 时段）<span class="due"></span></b>
+      <p>官方售票网站：<a href="https://hhticket.gr" target="_blank">hhticket.gr</a>。价格以官网为准，选最早的 08:00 入场。</p>
+    </div></label></li>
+    <li class="todo" data-id="insur" data-due="2027-01-09"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>买旅行保险<span class="due"></span></b>
+      <p>申根要求医疗保额 ≥ 3 万欧。<span class="tag tme">我</span>要确认条款覆盖「攀岩 / 户外运动」。</p>
+    </div></label></li>
+    <li class="todo" data-id="palau" data-due="2027-01-09"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>查加泰罗尼亚音乐宫 2/3 晚上的演出<span class="due"></span></b>
+      <p><a href="https://www.palaumusica.cat" target="_blank">palaumusica.cat</a>。有合适的就订；没有就改去 Born 区看弗拉门戈。</p>
+    </div></label></li>
+    <li class="todo" data-id="esim" data-due="2027-01-15"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>买欧洲 eSIM 流量卡<span class="due"></span></b>
+      <p>国内手机号漫游的流量会绕回国内，谷歌地图、WhatsApp 都用不了。买支持希腊 + 西班牙的欧洲 eSIM（我要 14 天，同伴 11 天）。先确认手机支持 eSIM。</p>
+    </div></label></li>
+    <li class="todo" data-id="cash" data-due="2027-01-15"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>换欧元现金（每人约 €200）<span class="due"></span></b>
+      <p>修道院门票（每座 €5）、岛上公交、小店只收现金。其余刷卡即可，带一张 Visa / Master 信用卡。</p>
+    </div></label></li>
+    <li class="todo" data-id="naf" data-due="2027-01-20"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>决定 1/31 去不去纳夫普利翁<span class="due"></span></b>
+      <p>要去就查周日大巴班次：<a href="https://www.ktelargolida.gr" target="_blank">ktelargolida.gr</a>。看天气再定，天气差就留雅典。</p>
+    </div></label></li>
+    <li class="todo" data-id="offline" data-due="2027-01-22"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>出发前一晚：离线备份<span class="due"></span></b>
+      <p>把本网站各天行程截图、护照、签证、机票、住宿订单（含地址和房东电话）存到手机相册。下载谷歌地图离线地图：雅典、卡兰巴卡、圣托里尼、巴塞罗那。</p>
+    </div></label></li>
+  </ul>
+
+  <div class="group-title">✈️ 旅途中</div>
+  <ul class="todos">
+    <li class="todo" data-id="confirmcar" data-due="2027-01-25"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>1/25 晚上和包车司机确认 1/27 早上 8:30<span class="due"></span></b>
+      <p>确认接人地址、到的是雅典机场（不是市区）、3 件大行李。</p>
+    </div></label></li>
+    <li class="todo" data-id="carnival" data-due="2027-01-28"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>查巴塞罗那狂欢节 2/4 开幕巡游路线<span class="due"></span></b>
+      <p>2/4 是 Dijous Gras（狂欢节开幕的「肥美星期四」），搜 <a href="https://www.barcelona.cat/carnaval" target="_blank">barcelona.cat/carnaval</a>。</p>
+    </div></label></li>
+    <li class="todo" data-id="calcot" data-due="2027-02-02"><label><input type="checkbox"><div>
+      <b><span class="tag tme">我</span>订 2/4 烤大葱（calçots）午餐<span class="due"></span></b>
+      <p>很多店的套餐两人起订，选可以单点的店（例如 El Glop），提前一天订位，说明一个人。</p>
+    </div></label></li>
+  </ul>
+</section>
+
+<!-- ===== 每日行程 ===== -->
+<section id="plan">
+  <h2>每日行程<small>希腊比北京慢 6 小时，西班牙慢 7 小时</small></h2>
+
+  <div class="leg">—— 希腊 · 三人同行 ——</div>
+
+  <article class="day" data-date="2027-01-23">
+    <header><span class="date">1/23 周六</span><h3>抵达雅典</h3><span class="stay">🏠 住 Sky &amp; Stone（卫城区）</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>07:30</time><div><span class="tag ttwo">同伴</span>落地雅典机场 → 地铁 M3 进城（€9，约 40 分钟）</div></li>
+      <li><time>09:30</time><div><span class="tag ttwo">同伴</span>到公寓放行李 → 宪法广场看整点卫兵换岗 → Plaka 吃早午餐 → 回去补觉</div></li>
+      <li><time>14:30</time><div><span class="tag tme">我</span>落地 → 地铁进城，约 16:00 到公寓会合</div></li>
+      <li><time>17:15</time><div><span class="tag t3">三人</span>战神山（Areopagus）看卫城日落，免费，坡很缓</div></li>
+      <li><time>19:00</time><div>Monastiraki 一带晚餐，早睡倒时差</div></li>
+    </ol></div>
+  </article>
+
+  <article class="day" data-date="2027-01-24">
+    <header><span class="date">1/24 周日</span><h3>雅典精华</h3><span class="stay">🏠 住 Sky &amp; Stone</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>08:00</time><div><span class="tag key">关键</span>卫城开门就进，约 2–2.5 小时（冬天人少）</div></li>
+      <li><time>11:00</time><div>宪法广场<b>周日盛装大换岗</b>（只有周日有）</div></li>
+      <li><time>午餐</time><div>Plaka / Monastiraki</div></li>
+      <li><time>下午</time><div>卫城博物馆 或 古阿哥拉（二选一，看体力）</div></li>
+      <li><time>晚上</time><div>Psyrri 区晚餐。<b>早点睡，明早 6:15 出门</b></div></li>
+    </ol>
+    <div class="tip">今晚把行李收好，明早直接走。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-01-25" data-headsup="明早 06:15 出门赶 06:58 的火车，Larissa 火车站（地铁 M2 Larissa Station）。">
+    <header><span class="date">1/25 周一</span><h3>火车去卡兰巴卡</h3><span class="stay">🏠 住 SkyLoft（卡兰巴卡）</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>06:15</time><div>出门，地铁 M2 到 <b>Larissa Station</b>（雅典火车总站）</div></li>
+      <li><time>06:58</time><div><span class="tag key">关键</span>火车开 → 10:01 到 Paleofarsalos → 换 10:30 的 Hellenic Train 大巴</div></li>
+      <li><time>12:30</time><div>到卡兰巴卡。买卷饼带走，去 SkyLoft 放行李</div></li>
+      <li><time>13:15</time><div><span class="tag key">关键</span>打车上<b>大迈泰奥拉修道院</b>（约 €10）。今天 14:00 关门，明天周二闭馆，<b>这是唯一能进去的机会</b>。约 300 级台阶，不爬的人在观景台等</div></li>
+      <li><time>下午</time><div>各观景台拍照，17:40 左右看日落</div></li>
+      <li><time>晚上</time><div>镇上晚餐；<b>和包车司机确认 1/27 早上 8:30</b></div></li>
+    </ol>
+    <div class="tip">修道院：每座 €5 只收现金；女士需穿过膝裙子（门口可免费借围裙），肩膀不能露。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-01-26" data-headsup="明早 08:30 包车在 SkyLoft 门口接，去雅典机场。今晚收好行李。">
+    <header><span class="date">1/26 周二</span><h3>迈泰奥拉全天</h3><span class="stay">🏠 住 SkyLoft</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>08:15</time><div><span class="tag tme">我</span>攀岩课集合（顶绳初学者课，约 3–4 小时，以向导通知为准）</div></li>
+      <li><time>10:00</time><div><span class="tag ttwo">同伴</span>睡到自然醒 → 打车去<b>圣史蒂芬修道院</b>（09:30–13:00，几乎没有台阶，走桥直接进）→ 镇上咖啡馆</div></li>
+      <li><time>12:30</time><div><span class="tag t3">三人</span>镇上会合吃午饭</div></li>
+      <li><time>14:00</time><div>圣三一修道院（10:00–16:00，台阶多，量力而行）或 观景台徒步</div></li>
+      <li><time>17:40</time><div>日落 → 晚餐</div></li>
+    </ol>
+    <div class="good">如果攀岩课没开：我上午走 Kalabaka → Holy Trinity 的岩林步道，或三人一起包车 3 小时转全部观景台（约 €60–80）。</div>
+    <div class="note">周二开放：圣史蒂芬、Varlaam（09:00–15:00）、圣三一、Rousanou（到 14:00）、圣尼古拉。大迈泰奥拉周二闭馆。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-01-27">
+    <header><span class="date">1/27 周三</span><h3>包车 → 雅典机场 → 飞圣托里尼</h3><span class="stay">🏠 住 Adastra Coral Suite（费拉）</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>08:30</time><div><span class="tag key">关键</span>包车在 SkyLoft 门口接。途经温泉关可请司机停 10 分钟看列奥尼达纪念碑</div></li>
+      <li><time>12:45</time><div>到雅典机场，托运、吃午饭</div></li>
+      <li><time>15:xx</time><div><span class="tag key">关键</span>飞圣托里尼（约 50 分钟）</div></li>
+      <li><time>16:xx</time><div>落地 → 房东接机，15 分钟到费拉</div></li>
+      <li><time>17:50</time><div>入住后去火山口边看<b>第一个圣岛日落</b></div></li>
+      <li><time>晚上</time><div>费拉晚餐，回来泡热水浴缸</div></li>
+    </ol>
+    <div class="tip">Adastra 没有一氧化碳报警器：开暖气睡觉时留一点窗缝通风。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-01-28">
+    <header><span class="date">1/28 周四</span><h3>圣岛：火山口步道 + 伊亚</h3><span class="stay">🏠 住 Adastra Coral Suite</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>上午</time><div>火山口步道：费拉 → Firostefani（约 20 分钟平路）。不爬的人到这里坐公交回，能走的继续到 Imerovigli</div></li>
+      <li><time>午餐</time><div>Imerovigli / 费拉</div></li>
+      <li><time>14:30</time><div>费拉坐公交去<b>伊亚</b>（€2.2 现金，冬季约半小时一班，25 分钟）</div></li>
+      <li><time>17:50</time><div>伊亚城堡废墟看日落</div></li>
+      <li><time>19:00</time><div>公交回费拉（末班约 21:00，出发前看站牌确认）</div></li>
+    </ol></div>
+  </article>
+
+  <article class="day" data-date="2027-01-29" data-headsup="明天上午 10:30 左右的航班回雅典，提前约 1.5 小时到圣岛机场（打车约 €20–25，或请房东送）。">
+    <header><span class="date">1/29 周五</span><h3>圣岛：南部考古线</h3><span class="stay">🏠 住 Adastra Coral Suite</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>10:00</time><div>费拉坐公交去 <b>Akrotiri 史前遗址</b>（「希腊庞贝」，有顶棚，全平路，08:30–15:30）</div></li>
+      <li><time>12:00</time><div>步行几分钟到红沙滩观景台</div></li>
+      <li><time>午餐</time><div>Akrotiri 海边小馆</div></li>
+      <li><time>下午</time><div>回费拉：史前圣托里尼博物馆（到 15:30）或打车去 Santo Wines 酒庄对着火山口喝一杯</div></li>
+      <li><time>晚上</time><div>最后一晚，收行李</div></li>
+    </ol>
+    <div class="note">冬天没有火山游船，网上攻略里的游船、Ancient Thera（12–2 月关闭）都不用考虑。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-01-30">
+    <header><span class="date">1/30 周六</span><h3>回雅典</h3><span class="stay">🏠 住 Brand new 2 bdrm apt（Koukaki）</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>10:30</time><div>圣岛起飞 → 11:15 到雅典</div></li>
+      <li><time>12:30</time><div>地铁到 Koukaki，放行李，午餐</div></li>
+      <li><time>下午</time><div>古阿哥拉 + 哈德良图书馆（冬季约 17:00 关）或 Plaka 补买纪念品</div></li>
+      <li><time>傍晚</time><div><b>利卡维多斯山缆车</b>上山看雅典夜景（坐缆车，不用爬）</div></li>
+    </ol></div>
+  </article>
+
+  <article class="day" data-date="2027-01-31" data-headsup="明早 09:00 我出门去机场，11:50 飞巴塞罗那。今晚收好行李。">
+    <header><span class="date">1/31 周日</span><h3>二选一</h3><span class="stay">🏠 住 Koukaki 公寓</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>A</time><div><b>纳夫普利翁一日游</b>：KTEL 大巴约 2 小时 15 分。小镇平坦好逛，Palamidi 城堡可以打车上去（约 €5）</div></li>
+      <li><time>B</time><div><b>雅典休闲日</b>：Monastiraki 周日跳蚤市场 + Ermou 街购物 + 咖啡馆（中央市场周日关门）</div></li>
+      <li><time>晚上</time><div>三人告别晚餐 🍷</div></li>
+    </ol>
+    <div class="note">天气好选 A，下雨或累了选 B。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-02-01" data-headsup="同伴：明天 10:00 出门去机场（13 点多的航班）。">
+    <header><span class="date">2/1 周一</span><h3>分头行动</h3><span class="stay">🏠 同伴住 Koukaki · 我住巴塞罗那</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>09:00</time><div><span class="tag tme">我</span>出门打车去机场（市区固定价约 €40）或坐地铁（约 1 小时）</div></li>
+      <li><time>11:50</time><div><span class="tag tme">我</span>飞巴塞罗那 → 当地时间约 14:10 到（西班牙比希腊慢 1 小时）</div></li>
+      <li><time>全天</time><div><span class="tag ttwo">同伴</span>自由日：苏尼翁海角波塞冬神庙半日团，或贝纳基博物馆 + 海滨电车</div></li>
+    </ol></div>
+  </article>
+
+  <article class="day" data-date="2027-02-02">
+    <header><span class="date">2/2 周二</span><h3>同伴回国 · 我登蒙塞拉特山</h3><span class="stay">🏠 我住巴塞罗那</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>08:36</time><div><span class="tag tme">我</span>西班牙广场坐 FGC R5 火车（买 Trans Montserrat 联票，含往返 + 登山轨道），约 10:00 到山上</div></li>
+      <li><time>10:00</time><div><span class="tag ttwo">同伴</span>出门去机场，10:45 前到，13 点多航班回国 ✈️</div></li>
+      <li><time>10:15</time><div><span class="tag tme">我</span>坐 Sant Joan 缆车上山 → 徒步到 <b>Sant Jeroni 顶峰</b>（1,236 m，往返约 2.5–3 小时，路标清楚）</div></li>
+      <li><time>13:30</time><div>下山午餐 → 修道院大教堂看黑圣母</div></li>
+      <li><time>16:00</time><div>火车回市区，约 17:30 到</div></li>
+    </ol>
+    <div class="tip">山顶比市区冷 8–10°C，按 0°C 穿；带水和零食。</div></div>
+  </article>
+
+  <div class="leg">—— 巴塞罗那 · 我一个人 ——</div>
+
+  <article class="day" data-date="2027-02-03">
+    <header><span class="date">2/3 周三</span><h3>高迪日</h3><span class="stay">🏠 住巴塞罗那</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>09:15</time><div><span class="tag key">关键</span><b>圣家堂</b>（已订时段），约 2–2.5 小时</div></li>
+      <li><time>午餐</time><div>Gràcia 区</div></li>
+      <li><time>15:30</time><div><span class="tag key">关键</span><b>桂尔公园</b>（已订时段）</div></li>
+      <li><time>17:30</time><div>Bunkers del Carmel 观景台看全城日落（免费）</div></li>
+      <li><time>晚上</time><div>音乐宫演出 或 Born 区弗拉门戈</div></li>
+    </ol>
+    <div class="note">2/1 傍晚已顺路看过格拉西亚大道上巴特罗之家、米拉之家的外观。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-02-04" data-headsup="明早 08:15 出门，08:30 坐 Aerobús 去机场，11:30 的航班。先查好是 T1 还是 T2。">
+    <header><span class="date">2/4 周四</span><h3>老城 + 烤大葱 + 狂欢节开幕</h3><span class="stay">🏠 住巴塞罗那</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>上午</time><div>哥特区、Born 区随便走，海洋圣母圣殿；毕加索博物馆</div></li>
+      <li><time>午餐</time><div><b>烤大葱 calçots</b>（加泰罗尼亚冬季限定，蘸 romesco 酱）</div></li>
+      <li><time>下午</time><div>Boqueria 市场、Sant Antoni 区咖啡馆</div></li>
+      <li><time>晚上</time><div>🎭 <b>狂欢节开幕夜</b>（Dijous Gras），老城有巡游和变装人群。<b>今晚收好行李</b></div></li>
+    </ol>
+    <div class="alert">人多的地方扒手最多：包斜挎在胸前，手机不离手。</div></div>
+  </article>
+
+  <article class="day" data-date="2027-02-05">
+    <header><span class="date">2/5 周五</span><h3>回家</h3><span class="stay">✈️ 11:30 巴塞罗那 → 香港</span></header>
+    <div class="body"><ol class="tl">
+      <li><time>08:15</time><div>退房出门</div></li>
+      <li><time>08:30</time><div>加泰罗尼亚广场坐 Aerobús（注意 T1 / T2 是不同线路），约 35 分钟</div></li>
+      <li><time>09:15</time><div>到机场，退税（如有）、托运</div></li>
+      <li><time>11:30</time><div>起飞回家 🏠</div></li>
+    </ol></div>
+  </article>
+</section>
+
+<!-- ===== 住宿交通 ===== -->
+<section id="info">
+  <h2>住宿</h2>
+  <div class="card">
+    <table>
+      <tr><th>日期</th><th>城市</th><th>房源</th></tr>
+      <tr><td>1/23–25<br>2 晚</td><td>雅典</td><td>Sky &amp; Stone（卫城区，5 楼）<br><a href="https://www.airbnb.cn/rooms/1805747495900154402" target="_blank">打开爱彼迎</a></td></tr>
+      <tr><td>1/25–27<br>2 晚</td><td>卡兰巴卡</td><td>SkyLoft<br><span class="note">见爱彼迎 App「行程」</span></td></tr>
+      <tr><td>1/27–30<br>3 晚</td><td>圣托里尼</td><td>Adastra Coral Suite（费拉）<br><a href="https://www.airbnb.cn/rooms/1727447547332510649" target="_blank">打开爱彼迎</a></td></tr>
+      <tr><td>1/30–2/2<br>3 晚</td><td>雅典</td><td>Brand new 2 bdrm apt in Koukaki<br><span class="note">见爱彼迎 App「行程」</span></td></tr>
+      <tr><td>2/1–5<br>4 晚</td><td>巴塞罗那</td><td><span class="tag tme">我</span>待订</td></tr>
+    </table>
+    <p class="note">地址、门锁密码、房东电话都在爱彼迎 App → 行程 里，出发前截图保存。</p>
+  </div>
+
+  <h2>交通</h2>
+  <div class="card">
+    <table>
+      <tr><th>日期</th><th>行程</th><th>方式</th></tr>
+      <tr><td>1/23</td><td>落地雅典</td><td>同伴 07:30 · 我 14:30；地铁 M3 进城 €9</td></tr>
+      <tr><td>1/25</td><td>雅典 → 卡兰巴卡</td><td>火车 06:58 + 大巴，12:30 到</td></tr>
+      <tr><td>1/27</td><td>卡兰巴卡 → 雅典机场</td><td>包车 08:30 出发</td></tr>
+      <tr><td>1/27</td><td>雅典 → 圣托里尼</td><td>15 点多航班</td></tr>
+      <tr><td>1/30</td><td>圣托里尼 → 雅典</td><td>10:30 左右航班</td></tr>
+      <tr><td>2/1</td><td>雅典 → 巴塞罗那</td><td><span class="tag tme">我</span>11:50</td></tr>
+      <tr><td>2/2</td><td>雅典 → 回国</td><td><span class="tag ttwo">同伴</span>13 点多</td></tr>
+      <tr><td>2/5</td><td>巴塞罗那 → 香港</td><td><span class="tag tme">我</span>11:30</td></tr>
+    </table>
+  </div>
+
+  <h2>还要花的钱<small>三人合计，住宿已付</small></h2>
+  <div class="card">
+    <table>
+      <tr><td>圣岛往返机票（含托运）</td><td>€400–550</td></tr>
+      <tr><td>1/25 火车</td><td>€60–120</td></tr>
+      <tr><td>1/27 包车</td><td>€280–470</td></tr>
+      <tr><td>门票 + 市内 / 岛上交通</td><td>约 €300</td></tr>
+      <tr><th>合计</th><th>约 €1,050–1,450<br>人均 €350–480</th></tr>
+    </table>
+    <p class="note">不含吃饭和我在巴塞罗那的费用。</p>
+  </div>
+</section>
+
+<!-- ===== 须知 ===== -->
+<section id="tips">
+  <h2>须知</h2>
+  <div class="card">
+    <dl>
+      <dt>🌡️ 天气和穿衣</dt>
+      <dd>雅典 6–13°C；卡兰巴卡 0–8°C，可能有霜；圣托里尼 10–14°C，风大；巴塞罗那 6–15°C；蒙塞拉特山顶约 0°C。<br>带防风外套 + 薄羽绒 + <b>防滑鞋</b>（修道院台阶可能结薄冰）。</dd>
+      <dt>📱 上网</dt>
+      <dd>用欧洲 eSIM，不要用国内漫游流量（谷歌地图会用不了）。出发前下载离线地图。</dd>
+      <dt>💶 钱</dt>
+      <dd>大多数地方能刷卡。修道院门票、公交、小摊只收现金，每人备 €200 左右。</dd>
+      <dt>⛪ 修道院着装</dt>
+      <dd>女士过膝裙子、不露肩；裤子一般要在门口套围裙裙（免费借）。</dd>
+      <dt>👜 防盗</dt>
+      <dd>雅典地铁和巴塞罗那（兰布拉大道、地铁 L1 / L3）扒手多。包斜挎在前，手机不放桌上，餐厅里包不挂椅背。</dd>
+      <dt>💬 在微信里打开</dt>
+      <dd>如果页面显示不完整，点右上角「···」→「在浏览器打开」。勾选记录只存在你自己的手机浏览器里，换浏览器会看不到。</dd>
+    </dl>
+  </div>
+
+  <h2>紧急电话</h2>
+  <div class="card">
+    <p>🚨 欧盟通用急救 / 报警：<a class="tel" href="tel:112">112</a></p>
+    <p>👮 希腊旅游警察（会英文）：<a class="tel" href="tel:1571">1571</a></p>
+    <p>🇨🇳 外交部全球领事保护热线：<a class="tel" href="tel:+861012308">+86-10-12308</a></p>
+    <p class="note">护照丢失：先报警拿报案证明，再联系中国驻希腊 / 驻巴塞罗那总领馆办旅行证。</p>
+  </div>
+</section>
+
+<footer>
+  祝旅途顺利 🌊 · 最后更新 2026-11-27<br>
+  <button class="lnk" id="reset" type="button">清空本机勾选记录</button>
+</footer>
+</div>
+
+<script>
+(function(){
+  var KEY='gr27-todos';
+  var MS=86400000;
+  var WEEK=['周日','周一','周二','周三','周四','周五','周六'];
+
+  function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function parse(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function md(s){var d=parse(s);return (d.getMonth()+1)+'/'+d.getDate();}
+
+  var q=location.search.match(/[?&]d=(\d{4}-\d{2}-\d{2})/);
+  var today=q?parse(q[1]):new Date();
+  today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  var todayS=ymd(today);
+
+  var START=parse('2027-01-23'), END=parse('2027-02-05');
+
+  var count=document.getElementById('count');
+  var dStart=Math.round((START-today)/MS);
+  if(dStart>0){count.innerHTML='距离出发还有 <b>'+dStart+'</b> 天';}
+  else if(today<=END){count.innerHTML='旅行第 <b>'+(Math.round((today-START)/MS)+1)+'</b> 天 · '+(today.getMonth()+1)+'/'+today.getDate()+' '+WEEK[today.getDay()];}
+  else{count.innerHTML='欢迎回家 🏠';}
+
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+  var todos=[].slice.call(document.querySelectorAll('.todo'));
+  function paint(){
+    var done=0;
+    todos.forEach(function(li){
+      var id=li.getAttribute('data-id'), due=li.getAttribute('data-due');
+      var cb=li.querySelector('input');
+      var isDone=!!state[id];
+      cb.checked=isDone;
+      var left=Math.round((parse(due)-today)/MS);
+      var dueEl=li.querySelector('.due');
+      li.classList.remove('overdue','soon','done');
+      if(isDone){done++;li.classList.add('done');dueEl.textContent=' ✓ 已完成';}
+      else if(left<0){li.classList.add('overdue');dueEl.textContent=' ⚠ 建议 '+md(due)+' 前完成';}
+      else if(left<=7){li.classList.add('soon');dueEl.textContent=left===0?' · 今天截止':' · 还剩 '+left+' 天（'+md(due)+'）';}
+      else{dueEl.textContent=' · '+md(due)+' 前';}
+    });
+    document.getElementById('doneN').textContent=done;
+    document.getElementById('allN').textContent=todos.length;
+    document.getElementById('bar').style.width=(todos.length?done/todos.length*100:0)+'%';
+    renderToday();
+  }
+  todos.forEach(function(li){
+    li.querySelector('input').addEventListener('change',function(){
+      state[li.getAttribute('data-id')]=this.checked;save();paint();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',function(){
+    if(confirm('确定清空这台手机上的所有勾选？')){state={};save();paint();}
+  });
+
+  var days=[].slice.call(document.querySelectorAll('.day'));
+  days.forEach(function(d){
+    var s=d.getAttribute('data-date');
+    if(s===todayS)d.classList.add('is-today');
+    else if(parse(s)<today)d.classList.add('past');
+  });
+
+  function pendingTodos(n){
+    return todos.filter(function(li){return !state[li.getAttribute('data-id')];})
+      .sort(function(a,b){return a.getAttribute('data-due')<b.getAttribute('data-due')?-1:1;})
+      .slice(0,n);
+  }
+  function todoLine(li){
+    var due=li.getAttribute('data-due');
+    var left=Math.round((parse(due)-today)/MS);
+    var cls=left<0?'key':(left<=7?'tsoon':'t3');
+    var lab=left<0?'已过期':(left===0?'今天':md(due)+' 前');
+    var title=li.querySelector('b').cloneNode(true);
+    var dueSpan=title.querySelector('.due');if(dueSpan)dueSpan.remove();
+    return '<li style="margin:6px 0"><span class="tag '+cls+'">'+lab+'</span>'+title.innerHTML+'</li>';
+  }
+
+  function renderToday(){
+    var box=document.getElementById('todayBox');
+    var html='';
+    if(today<START){
+      var p=pendingTodos(4);
+      html='<h3>📋 接下来最该办的</h3>';
+      html+=p.length?'<ul style="padding-left:0;list-style:none;margin:0">'+p.map(todoLine).join('')+'</ul><p class="note" style="margin-top:10px">点上方「提前要办」查看详情并勾选。</p>':'<div class="good">全部办完了，就等出发！</div>';
+    }else if(today<=END){
+      var d=document.querySelector('.day[data-date="'+todayS+'"]');
+      if(d){
+        html='<h3>今天：'+d.querySelector('.date').textContent+' · '+d.querySelector('h3').textContent+'</h3>';
+        html+='<div class="note">'+d.querySelector('.stay').textContent+'</div>';
+        html+=d.querySelector('.body').innerHTML;
+        var hu=d.getAttribute('data-headsup');
+        if(hu)html+='<div class="alert">⏰ <b>明天提醒：</b>'+hu+'</div>';
+      }
+      var due=todos.filter(function(li){return !state[li.getAttribute('data-id')]&&li.getAttribute('data-due')<=todayS;});
+      if(due.length)html+='<div class="tip"><b>还没勾掉的待办：</b><ul style="margin:4px 0 0;padding-left:0;list-style:none">'+due.map(todoLine).join('')+'</ul></div>';
+    }else{
+      html='<h3>旅行结束啦 🎉</h3><p>希望一切顺利。照片记得发群里！</p>';
+    }
+    box.innerHTML=html;
+  }
+
+  paint();
+})();
+</script>
+</body>
+</html>
