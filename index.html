@@ -84,6 +84,14 @@ ol.tl li>div p{margin:3px 0 0;font-size:14px;color:var(--mute)}
 .blk li small{color:var(--mute)}
 .eat{background:#fbf7f0}
 .warn{background:var(--amber-l)}
+.msg{background:#fff;border-radius:var(--radius);padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.msg h3{margin:0 0 4px;font-size:17px}
+.msg .lang{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+.msg pre{white-space:pre-wrap;word-break:break-word;background:#f4f6f9;border-radius:8px;padding:10px 12px;margin:0;font-family:inherit;font-size:14.5px;line-height:1.65}
+.msg pre.en{background:var(--blue-l)}
+.msg mark{background:#ffe58a;border-radius:3px;padding:0 2px}
+button.copy{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer}
+button.copy.ok{background:var(--green)}
 #tx{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;font-family:inherit;resize:vertical}
 .trbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .trbtns a{display:block;text-align:center;text-decoration:none;background:var(--blue);color:#fff;border-radius:10px;padding:10px 6px;font-size:15px}
@@ -114,6 +122,7 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
 <nav>
   <a href="#today">今天</a>
   <a href="#todo">提前要办</a>
+  <a href="#msgs">发消息</a>
   <a href="#plan">每日行程</a>
   <a href="#translate">翻译</a>
   <a href="#info">住宿交通</a>
@@ -154,7 +163,8 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
       <p>① Sky &amp; Stone：两位同伴 1/23 上午 9:30 左右到，能否先放行李。<br>
       ② SkyLoft：1/25 约 12:45 到；顺便问 1/27 早上 8:30 包车到雅典机场的报价（3 人 + 3 件大行李）。<br>
       ③ Adastra Coral：告知 1/27 航班到达时间，订接机（约 €20–25），请提前加热热水浴缸。<br>
-      ④ Koukaki 公寓：1/30 约 12:30 到，能否先放行李。</p>
+      ④ Koukaki 公寓：1/30 约 12:30 到，能否先放行李。<br>
+      <a href="#msgs">👉 四条消息的中英文模板都在「发消息」里（① ② ④ 现在发，③ 买好机票再发）</a></p>
     </div></label></li>
     <li class="todo" data-id="bcnstay" data-due="2026-12-05"><label><input type="checkbox"><div>
       <b><span class="tag tme">我</span>订巴塞罗那住宿（2/1–2/5，4 晚）<span class="due"></span></b>
@@ -162,8 +172,7 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
     </div></label></li>
     <li class="todo" data-id="climb" data-due="2026-12-05"><label><input type="checkbox"><div>
       <b><span class="tag tme">我</span>问迈泰奥拉攀岩课 1/26 有没有团<span class="due"></span></b>
-      <p>初学者顶绳课约 €60，3–4 小时，需散客能拼团。<a href="https://visitmeteora.travel/tour/meteora-rock-climbing/" target="_blank">Visit Meteora</a> · <a href="https://www.discovergreece.com/activities-tours/meteora-rock-climbing-beginners" target="_blank">Trekking Hellas</a>。可直接复制：</p>
-      <pre class="tpl">Hi! I'd like to join a beginner rock climbing session on Tuesday, January 26, 2027. I'm one person with no climbing experience. Is there a session running that day, and can a solo traveller join? What time do we meet in winter? Thank you!</pre>
+      <p>初学者顶绳课约 €60，3–4 小时，需散客能拼团。<a href="https://visitmeteora.travel/tour/meteora-rock-climbing/" target="_blank">Visit Meteora</a> · <a href="https://www.discovergreece.com/activities-tours/meteora-rock-climbing-beginners" target="_blank">Trekking Hellas</a>。<a href="#msgs">消息模板 ⑦</a></p>
     </div></label></li>
   </ul>
 
@@ -191,7 +200,7 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
   <ul class="todos">
     <li class="todo" data-id="charter" data-due="2027-01-09"><label><input type="checkbox"><div>
       <b><span class="tag t3">三人</span>订 1/27 包车：卡兰巴卡 → 雅典机场<span class="due"></span></b>
-      <p>08:30 从 SkyLoft 门口出发，约 4–4.5 小时直达机场。拿房东报价和 <a href="https://daytrip.com/en/transfers/meteora-gr/athens-gr" target="_blank">Daytrip</a> 比，谁低订谁。合理价格区间 €280–470 / 车。</p>
+      <p>08:30 从 SkyLoft 门口出发，约 4–4.5 小时直达机场。拿房东报价和 <a href="https://daytrip.com/en/transfers/meteora-gr/athens-gr" target="_blank">Daytrip</a> 比，谁低订谁。合理价格区间 €280–470 / 车。<a href="#msgs">消息模板 ⑤</a></p>
     </div></label></li>
     <li class="todo" data-id="acro" data-due="2027-01-09"><label><input type="checkbox"><div>
       <b><span class="tag t3">三人</span>买卫城门票（1/24 早上 08:00 时段）<span class="due"></span></b>
@@ -235,17 +244,145 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
     </div></label></li>
     <li class="todo" data-id="calcot" data-due="2027-02-02"><label><input type="checkbox"><div>
       <b><span class="tag tme">我</span>订 2/4 烤大葱（calçots）午餐<span class="due"></span></b>
-      <p>首选 Bodega Joan（+34 932 204 756，套餐 €34.90），电话说明一个人；不接受单人就去 El Glop Gràcia 单点。</p>
+      <p>首选 Bodega Joan（+34 932 204 756，套餐 €34.90），电话说明一个人；不接受单人就去 El Glop Gràcia 单点。<a href="#msgs">消息模板 ⑨（含西班牙语）</a></p>
     </div></label></li>
     <li class="todo" data-id="dinners" data-due="2027-01-27"><label><input type="checkbox"><div>
       <b><span class="tag t3">三人</span>订雅典两顿晚餐<span class="due"></span></b>
-      <p>1/30 周六 Mani Mani（Koukaki），1/31 告别晚餐 Strofi（要屋顶露台 / 看卫城的位子）。谷歌地图上找到店直接在线订，或让房东帮忙打电话。</p>
+      <p>1/30 周六 Mani Mani（Koukaki），1/31 告别晚餐 Strofi（要屋顶露台 / 看卫城的位子）。谷歌地图上找到店直接在线订，或让房东帮忙打电话。<a href="#msgs">消息模板 ⑧</a></p>
     </div></label></li>
     <li class="todo" data-id="montserrat" data-due="2027-02-01"><label><input type="checkbox"><div>
       <b><span class="tag tme">我</span>查蒙塞拉特 Sant Joan 缆车是否检修停运<span class="due"></span></b>
       <p>montserratvisita.com。停运就买不含这段缆车的联票，改走步道上山。</p>
     </div></label></li>
   </ul>
+</section>
+
+<!-- ===== 发消息 ===== -->
+<section id="msgs">
+  <h2>发消息<small>点「复制」，粘贴就能发</small></h2>
+  <p class="note">中文用来看懂意思，发给对方用英文。<mark>黄色</mark>的地方粘贴后改成实际内容。房东都在爱彼迎 App 的「消息」里发。</p>
+
+  <div class="msg">
+    <h3>① Sky &amp; Stone 房东：提前放行李</h3>
+    <div class="note">现在发 · 爱彼迎消息</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我们很期待 1 月 23 日到 25 日的入住。我们有两个人早上 7:30 落地雅典，大约 9:30 能到公寓；第三个人下午才到。我们知道正常入住时间比较晚，请问到了以后可以先寄存行李吗？如果房间已经准备好，能否提前入住？如果有提前入住的费用，我们愿意支付。另外，想请问入住的方式是怎样的（密码钥匙盒，还是当面交接）？非常感谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hi! We're really looking forward to our stay from January 23 to 25. Two of us land in Athens at 7:30 am and should reach the apartment around 9:30 am; the third person arrives in the afternoon. We understand check-in is later in the day — would it be possible to drop off our luggage when we arrive, or check in early if the apartment is ready? We're happy to pay an early check-in fee if there is one. Could you also let us know how check-in works (key box or meeting in person)? Thank you very much!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>② SkyLoft 房东：放行李 + 出租车 + 包车报价</h3>
+    <div class="note">现在发 · 爱彼迎消息</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我们很期待 1 月 25 日到 27 日的入住。25 日我们坐火车转大巴，大约 12:30 到卡兰巴卡，想在 12:45 左右先把行李放下（我们要赶在 14:00 关门前去大迈泰奥拉修道院），请问可以吗？另外还有几个问题：
+1. 能推荐一位可靠的出租车司机吗？（电话或 WhatsApp）
+2. 1 月 27 日早上 8:30，我们需要从您这里包车去雅典国际机场，3 个人、3 个大行李箱。您认识做这个的司机吗？大概多少钱？
+3. 附近有早上开门早的面包店吗？
+谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hi! We're looking forward to staying with you from January 25 to 27. On the 25th we arrive in Kalambaka by train and bus at about 12:30, and we'd like to drop off our luggage around 12:45 (we want to go straight to the Great Meteoron monastery before it closes at 14:00). Would that be possible? A few more questions:
+1. Could you recommend a reliable taxi driver (phone or WhatsApp)?
+2. On January 27 we need a private transfer at 8:30 am from your place to Athens International Airport — 3 people with 3 large suitcases. Do you know a driver who does this, and roughly how much would it cost?
+3. Is there a bakery nearby that opens early?
+Thank you!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>③ Adastra 房东：接送机 + 热水浴缸</h3>
+    <div class="note">买好圣岛机票后发 · 爱彼迎消息</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我们 1 月 27 日到 30 日入住。27 日我们的航班 <mark>【航班号】</mark> 在 <mark>【时间】</mark> 落地圣托里尼机场。
+1. 能帮我们安排接机吗？3 个人、3 个大行李箱，费用是多少？
+2. 能在我们到之前把热水浴缸加热好吗？
+3. 1 月 30 日我们坐 <mark>【时间】</mark> 的航班离开，能帮忙安排送机吗？
+4. 1 月底费拉附近有哪些还在营业的餐厅，您推荐哪几家？
+非常感谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hi! We're staying from January 27 to 30. Our flight <mark>[flight number]</mark> lands at Santorini airport at <mark>[time]</mark> on January 27.
+1. Could you arrange an airport pickup for 3 people with 3 large suitcases? How much would it cost?
+2. Could the hot tub be heated before we arrive?
+3. We leave on January 30 on the <mark>[time]</mark> flight — could you also arrange a ride to the airport?
+4. Which restaurants near Fira are open in late January, and which would you recommend?
+Thank you so much!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>④ Koukaki 公寓房东：提前放行李</h3>
+    <div class="note">现在发 · 爱彼迎消息</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我们 1 月 30 日到 2 月 2 日入住。30 日我们从圣托里尼飞回来，大约 12:30 到公寓，请问那时可以先放行李吗？如果房间准备好了，能否提前入住？另外，我们其中一人 2 月 1 日一早离开，另外两人 2 月 2 日上午 10:00 左右退房，这样可以吗？谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hi! We're staying from January 30 to February 2. We fly in from Santorini and should reach the apartment around 12:30 on January 30. Could we drop off our luggage then, or check in early if the apartment is ready? Also, one of us leaves early on February 1, and the other two will check out around 10:00 on February 2 — is that all right? Thank you!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>⑤ 包车公司：1/27 卡兰巴卡 → 雅典机场报价</h3>
+    <div class="note">房东没有合适司机时用 · Daytrip 网站留言 / 邮件 / WhatsApp</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！想询问一个包车报价：
+日期：2027 年 1 月 27 日（周三）
+上车：早上 8:30，卡兰巴卡 <mark>【SkyLoft 地址】</mark>
+下车：雅典国际机场（我们大约 15:00 的航班）
+乘客：3 位成人，3 个大行李箱 + 3 个小包
+途中能否在温泉关的列奥尼达纪念碑停 10 分钟？
+请问总价多少？刷卡还是付现金？谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hello! I'd like a quote for a private transfer:
+Date: Wednesday, January 27, 2027
+Pickup: 8:30 am, <mark>[SkyLoft address]</mark>, Kalambaka
+Drop-off: Athens International Airport (our flight is at about 15:00)
+Passengers: 3 adults, 3 large suitcases + 3 small bags
+Could we stop for 10 minutes at the Leonidas monument in Thermopylae on the way?
+What is the total price, and do you take card or cash? Thank you!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>⑥ 出租车司机：1/25 去大迈泰奥拉 + 观景台</h3>
+    <div class="note">1/25 当天或前一天 · WhatsApp 发给房东推荐的司机</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！今天 13:15 能到 <mark>【SkyLoft 地址】</mark> 接我们 3 个人吗？先送我们去大迈泰奥拉修道院（我们参观约 45 分钟），然后沿路在几个观景台停一下拍照，大约 16:30 回到镇上。这样包车一共多少钱？谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hello! Could you pick up 3 people at <mark>[SkyLoft address]</mark> at 13:15 today? We'd like to go to the Great Meteoron monastery first (we'll visit for about 45 minutes), then stop at a few viewpoints for photos on the way back, returning to town around 16:30. How much would that be in total? Thank you!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>⑦ 攀岩课：问 1/26 有没有团</h3>
+    <div class="note"><span class="tag tme">我</span>现在发 · Visit Meteora / Trekking Hellas 网站留言或邮件</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我想参加 2027 年 1 月 26 日（周二）的初学者攀岩课。我一个人，完全没有攀岩经验。请问那天有课吗？一个人可以拼团吗？冬天几点集合、在哪里集合？需要自己带什么？谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hi! I'd like to join a beginner rock climbing session on Tuesday, January 26, 2027. I'm one person with no climbing experience. Is there a session running that day, and can a solo traveller join a group? What time and where do we meet in winter, and what should I bring? Thank you!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>⑧ 餐厅订位（Mani Mani / Strofi）</h3>
+    <div class="note">出发前一周 · 餐厅官网或谷歌地图上的在线订位，或邮件</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我想预订 <mark>【1 月 30 日周六 / 1 月 31 日周日】</mark> <mark>【19:30】</mark> 的位子，3 个人。名字：<mark>【名字】</mark>。如果可以的话，希望要 <mark>【能看到卫城的露台位子】</mark>。谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hello! I'd like to book a table for 3 people on <mark>[Saturday, January 30 / Sunday, January 31]</mark> at <mark>[19:30]</mark>. Name: <mark>[name]</mark>. If possible, we'd love <mark>[a table on the terrace with a view of the Acropolis]</mark>. Thank you!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>⑨ 巴塞罗那烤大葱订位（Bodega Joan）</h3>
+    <div class="note"><span class="tag tme">我</span>2/2 或 2/3 · 邮件 info@bodegajoan.com，或电话 +34 932 204 756 照着读</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我想预订 2 月 4 日（周四）13:30 的烤大葱套餐，1 个人。请问一个人可以点这个套餐吗？名字：<mark>【名字】</mark>。谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hello! I'd like to book the calçotada menu for one person on Thursday, February 4, at 13:30. Is the menu available for a single person? Name: <mark>[name]</mark>. Thank you!</pre>
+    <div class="lang"><span>Español（西班牙语，打电话或发邮件更亲切）</span><button class="copy" type="button">复制西语</button></div>
+<pre class="en">¡Hola! Quisiera reservar el menú de calçotada para una persona el jueves 4 de febrero a las 13:30. ¿Es posible pedir el menú para una sola persona? Nombre: <mark>[nombre]</mark>. ¡Muchas gracias!</pre>
+  </div>
+
+  <div class="msg">
+    <h3>⑩ 巴塞罗那住宿：入住和退房</h3>
+    <div class="note"><span class="tag tme">我</span>订好住宿后发</div>
+    <div class="lang"><span>中文</span><button class="copy" type="button">复制中文</button></div>
+<pre>您好！我订了 2 月 1 日到 5 日。我从雅典飞过来，大约 14:10 落地，15:30 左右能到。请问怎么办理入住？2 月 5 日我早上 8:15 左右就要出发去机场，钥匙应该怎么还？谢谢！</pre>
+    <div class="lang"><span>English</span><button class="copy" type="button">复制英文</button></div>
+<pre class="en">Hi! I've booked February 1 to 5. My flight from Athens lands at about 14:10, so I should arrive around 15:30. How does check-in work? On February 5 I'll leave for the airport at about 8:15 am — how should I return the key? Thank you!</pre>
+  </div>
 </section>
 
 <!-- ===== 每日行程 ===== -->
@@ -816,6 +953,28 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
   }
   tx.addEventListener('input',updateTr);
   updateTr();
+
+  function copyText(text,btn){
+    var label=btn.textContent;
+    function done(){btn.textContent='已复制 ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=label;btn.classList.remove('ok');},1500);}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.setAttribute('readonly','');
+      ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,text.length);
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);
+      if(ok)done();else alert('自动复制失败，请长按文字手动复制');
+    }
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback);}
+    else fallback();
+  }
+  [].slice.call(document.querySelectorAll('button.copy')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.parentNode.nextElementSibling;
+      copyText(pre.textContent.trim(),btn);
+    });
+  });
 })();
 </script>
 </body>
