@@ -58,16 +58,15 @@ ul.todos{list-style:none;margin:0;padding:0}
 .todo.soon{border-left-color:var(--amber)}.todo.soon .due{color:var(--amber)}
 .todo.done{opacity:.55;border-left-color:var(--green)}.todo.done b{text-decoration:line-through}
 .todo.done .due{color:var(--green)}
+ul.packs{list-style:none;margin:0;padding:0}
+.pk{background:#fff;border-radius:12px;margin:8px 0;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:4px solid var(--line)}
+.pk label{display:flex;gap:12px;padding:10px 14px;cursor:pointer}
+.pk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--green)}
+.pk b{display:block;font-size:15.5px;font-weight:600}
+.pk p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+.pk.done{opacity:.55;border-left-color:var(--green)}
+.pk.done b{text-decoration:line-through}
 pre.tpl{white-space:pre-wrap;background:#f4f6f9;border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0 0;font-family:inherit;color:var(--ink)}
-
-/* pack */
-ul.pack{list-style:none;margin:0;padding:0}
-.pitem{background:#fff;border-radius:12px;margin:8px 0;box-shadow:0 1px 3px rgba(16,24,40,.06);border-left:4px solid var(--line)}
-.pitem label{display:flex;gap:12px;padding:10px 14px;cursor:pointer}
-.pitem input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--blue)}
-.pitem b{display:block;font-size:15px;font-weight:600}
-.pitem small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px;line-height:1.5}
-.pitem.done{opacity:.5;border-left-color:var(--green)}.pitem.done b{text-decoration:line-through}
 
 /* days */
 .day{background:#fff;border-radius:var(--radius);margin:14px 0;box-shadow:0 1px 3px rgba(16,24,40,.06);overflow:hidden}
@@ -131,9 +130,9 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
 <nav>
   <a href="#today">今天</a>
   <a href="#todo">提前要办</a>
-  <a href="#pack">必带物品</a>
   <a href="#msgs">发消息</a>
   <a href="#plan">每日行程</a>
+  <a href="#pack">物品清单</a>
   <a href="#translate">翻译</a>
   <a href="#info">住宿交通</a>
   <a href="#tips">须知</a>
@@ -240,6 +239,10 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
       <b><span class="tag t3">三人</span>出发前一晚：离线备份<span class="due"></span></b>
       <p>把本网站各天行程截图、护照、签证、机票、住宿订单（含地址和房东电话）存到手机相册。下载谷歌地图离线地图：雅典、卡兰巴卡、圣托里尼、巴塞罗那。</p>
     </div></label></li>
+    <li class="todo" data-id="packing" data-due="2027-01-21"><label><input type="checkbox"><div>
+      <b><span class="tag t3">三人</span>对着「物品清单」收拾行李<span class="due"></span></b>
+      <p><a href="#pack">👉 物品清单在这里</a>，每人一份，各自在自己手机上勾选。随身小包装证件、充电器和一天换洗衣物，大行李托运。</p>
+    </div></label></li>
   </ul>
 
   <div class="group-title">✈️ 旅途中</div>
@@ -263,145 +266,6 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
     <li class="todo" data-id="montserrat" data-due="2027-02-01"><label><input type="checkbox"><div>
       <b><span class="tag tme">我</span>查蒙塞拉特 Sant Joan 缆车是否检修停运<span class="due"></span></b>
       <p>montserratvisita.com。停运就买不含这段缆车的联票，改走步道上山。</p>
-    </div></label></li>
-  </ul>
-</section>
-
-<!-- ===== 必带物品 ===== -->
-<section id="pack">
-  <h2>必带物品<small>收拾行李时对着勾</small></h2>
-  <div class="card">
-    <div>已收拾 <b id="packN">0</b> / <b id="packAll">0</b></div>
-    <div class="progress"><i id="pbar"></i></div>
-    <div class="note">勾选只保存在你自己的手机上。装箱时勾一遍，出门前再扫一眼没勾的。</div>
-  </div>
-  <div class="tip">🧳 <b>行李规则</b>：三段内飞每人 20kg 托运（买票时已加），出发前在家称好，超重现场补很贵；充电宝和锂电池只能随身带，不能托运；随身液体单瓶 ≤100ml。全程箱子要自己拖（火车、大巴、石板路），每人一个 24 寸以内的箱子 + 一个随身包最合适。</div>
-
-  <div class="group-title">📄 证件和钱</div>
-  <ul class="pack">
-    <li class="pitem" data-id="p-pass"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>护照 + 申根签证页</b>
-      <small>有效期要超过回程日 3 个月以上。首页和签证页拍照存手机，再打印一份和原件分开放。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-print"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>机票行程单 + 全部住宿订单（离线版）</b>
-      <small>截图存相册。入境、值机、入住时直接出示，不依赖网络。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-ins"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>旅行险保单截图</b>
-      <small>要含医疗和航班延误。保单号和 24 小时救援电话存在手机里。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-card"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>两张芯片卡（Visa / Mastercard）</b>
-      <small>一张随身、一张放行李箱备用。提前开通境外支付，记下银行境外挂失电话。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-cash"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>现金每人 €200 左右（小面额）</b>
-      <small>€5 / €10 / €20 为主。修道院门票、公交、小摊只收现金。</small>
-    </div></label></li>
-  </ul>
-
-  <div class="group-title">🧥 穿戴（1–2 月，0–14°C）</div>
-  <ul class="pack">
-    <li class="pitem" data-id="p-coat"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>防风外套 + 薄羽绒或抓绒</b>
-      <small>圣托里尼风大，卡兰巴卡清晨 0°C 上下，蒙塞拉特山顶约 0°C。叠穿最灵活，热了脱一层。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-shoes"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>防滑运动鞋 / 徒步鞋</b>
-      <small>修道院台阶可能有薄冰，圣岛全是石板坡路，巴塞罗那一天两万步。千万别穿新鞋。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-warm"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>帽子 + 围巾 + 手套</b>
-      <small>卡兰巴卡和蒙塞拉特用得上，雅典中午热了就塞包里。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-rain"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>折叠伞 或 轻便雨衣</b>
-      <small>雅典冬季常有小雨。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-skirt"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>过膝长裙 或 大围巾（进修道院用）</b>
-      <small>女士要过膝、不露肩。门口可免费借围裙裙，但自带一条大围巾更方便，保暖 + 遮肩两用。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-swim"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>泳衣</b>
-      <small>别笑：Adastra 套房带私人热水浴缸，1 月泡着看火山口，忘了会哭。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-sun"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>墨镜 + 防晒霜</b>
-      <small>冬天爱琴海的太阳和火山口反光都很强。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-under"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>速干打底 + 内衣袜按一周量</b>
-      <small>选速干材质，中途手洗一晚就干；带两个折叠衣架更方便。</small>
-    </div></label></li>
-  </ul>
-
-  <div class="group-title">🔌 电子</div>
-  <ul class="pack">
-    <li class="pitem" data-id="p-plug"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>欧标转换插头 ×2（两圆脚）</b>
-      <small>希腊和西班牙通用（C / F 型）。设备多的话再带一个小排插。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-pbank"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>充电宝（≤100Wh）</b>
-      <small>只能随身带，不能托运。一整天导航 + 拍照很耗电。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-esim"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>手机提前装好欧洲 eSIM</b>
-      <small>落地就有网；别用国内漫游（谷歌地图打不开）。顺便下载希腊 + 巴塞罗那离线地图。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-cable"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>充电线 + 耳机</b>
-      <small>建议带一根长线，民宿床头插座经常很远。</small>
-    </div></label></li>
-  </ul>
-
-  <div class="group-title">💊 药品个护</div>
-  <ul class="pack">
-    <li class="pitem" data-id="p-med"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>常用药：感冒 / 肠胃 / 晕车 / 创可贴</b>
-      <small>去卡兰巴卡山路弯多，晕车药备着。国外买药沟通麻烦，小毛病自己解决。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-skin"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>润唇膏 + 护手霜 + 保湿面霜</b>
-      <small>岛上风大又干，一天下来嘴唇手都会裂。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-tooth"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>牙刷牙膏 + 塑料拖鞋</b>
-      <small>民宿一般不提供一次性用品和拖鞋。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-thermos"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>保温杯</b>
-      <small>冬天随时喝热水；餐厅要热水一般都免费。</small>
-    </div></label></li>
-  </ul>
-
-  <div class="group-title">👜 防盗和杂物</div>
-  <ul class="pack">
-    <li class="pitem" data-id="p-bag"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>斜挎小包，背在前面</b>
-      <small>雅典地铁和巴塞罗那（兰布拉、地铁 L1 / L3）扒手多。护照和大额现金留在住处，每天只带当天用的钱。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-lock"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>行李锁 ×2</b>
-      <small>托运和寄存行李时用。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-tote"><label><input type="checkbox"><div>
-      <b><span class="tag t3">三人</span>折叠购物袋</b>
-      <small>欧洲超市购物袋收费，买手信也用得上。</small>
-    </div></label></li>
-  </ul>
-
-  <div class="group-title">🧗 我自己多带</div>
-  <ul class="pack">
-    <li class="pitem" data-id="p-climb"><label><input type="checkbox"><div>
-      <b><span class="tag tme">我</span>攀岩：弹力运动裤 / leggings</b>
-      <small>攀岩鞋和安全带店里提供。裤子要能蹲能抬腿，别穿牛仔裤。</small>
-    </div></label></li>
-    <li class="pitem" data-id="p-solo"><label><input type="checkbox"><div>
-      <b><span class="tag tme">我</span>独行装备：小密码锁 + 书或 Kindle</b>
-      <small>如果住青旅，柜子要自己备锁。一个人吃饭时有个东西看不无聊。</small>
     </div></label></li>
   </ul>
 </section>
@@ -865,6 +729,74 @@ What is the total price, and do you take card or cash? Thank you!</pre>
   </article>
 </section>
 
+<!-- ===== 物品清单 ===== -->
+<section id="pack">
+  <h2>物品清单<small>每人一份，在自己手机上勾选</small></h2>
+  <div class="card">
+    <div>已收拾 <b id="packN">0</b> / <b id="packAll">0</b></div>
+    <p class="note">1 月底：雅典 6–13°C，迈泰奥拉 0–8°C（清晨可能有霜），圣托里尼 10–14°C 风大，巴塞罗那 6–15°C —— 洋葱式穿法，热了脱一层。<br>
+    大行李走托运（机票已加 20kg）；随身小包装证件、电子产品、充电器和一天换洗衣物，以防托运延误。</p>
+  </div>
+
+  <div class="group-title">🪪 证件钱财（随身小包，别托运）</div>
+  <ul class="packs">
+    <li class="pk" data-pid="p-passport"><label><input type="checkbox"><div><b>护照</b><p>签证在里面。手机拍一份 + 复印 1 份分开放，万一丢了补办快很多。</p></div></label></li>
+    <li class="pk" data-pid="p-booking"><label><input type="checkbox"><div><b>机票 + 住宿订单</b><p>打印 1 份或手机存 PDF；值机、入住、入境都可能要看。</p></div></label></li>
+    <li class="pk" data-pid="p-insurance"><label><input type="checkbox"><div><b>旅游保险单</b><p>打印 1 份，记下 24 小时救援电话。</p></div></label></li>
+    <li class="pk" data-pid="p-cards"><label><input type="checkbox"><div><b>信用卡 2 张（不同银行）</b><p>分开存放，丢一张还有备份；出发前开通境外支付。</p></div></label></li>
+    <li class="pk" data-pid="p-cash"><label><input type="checkbox"><div><b>欧元零钱约 €200/人</b><p>修道院门票、公交、小摊只收现金；可到雅典机场 ATM 取。</p></div></label></li>
+  </ul>
+
+  <div class="group-title">🧥 穿衣（最冷是迈泰奥拉清晨，约 0°C）</div>
+  <ul class="packs">
+    <li class="pk" data-pid="p-jacket"><label><input type="checkbox"><div><b>防风外套</b><p>圣托里尼和迈泰奥拉风都大，挡风的比厚的有用。</p></div></label></li>
+    <li class="pk" data-pid="p-fleece"><label><input type="checkbox"><div><b>薄羽绒 / 抓绒 1 件</b></div></label></li>
+    <li class="pk" data-pid="p-pants"><label><input type="checkbox"><div><b>长裤 2–3 条 + 长袖打底</b></div></label></li>
+    <li class="pk" data-pid="p-skirt"><label><input type="checkbox"><div><b>过膝长裙 1 条</b><p>修道院女士着装要求；忘了也能在门口免费借围裙裙。</p></div></label></li>
+    <li class="pk" data-pid="p-scarf"><label><input type="checkbox"><div><b>围巾 + 薄手套 + 帽子</b><p>迈泰奥拉观景台清晨风大。</p></div></label></li>
+    <li class="pk" data-pid="p-shoes"><label><input type="checkbox"><div><b>防滑运动鞋（最重要的一件）</b><p>修道院台阶几百级、冬天可能有薄冰；圣岛石板路也滑。</p></div></label></li>
+    <li class="pk" data-pid="p-swim"><label><input type="checkbox"><div><b>泳衣</b><p>Adastra 阳台的加热热水浴缸要用。</p></div></label></li>
+    <li class="pk" data-pid="p-slippers"><label><input type="checkbox"><div><b>拖鞋 + 睡衣</b><p>欧洲民宿大多不提供拖鞋。</p></div></label></li>
+    <li class="pk" data-pid="p-umbrella"><label><input type="checkbox"><div><b>折叠伞</b><p>1–2 月是希腊雨季。</p></div></label></li>
+  </ul>
+
+  <div class="group-title">🧴 洗漱护理和药</div>
+  <ul class="packs">
+    <li class="pk" data-pid="p-tooth"><label><input type="checkbox"><div><b>牙刷牙膏</b><p>欧洲住宿基本不提供。</p></div></label></li>
+    <li class="pk" data-pid="p-wash"><label><input type="checkbox"><div><b>旅行装洗发水沐浴露</b></div></label></li>
+    <li class="pk" data-pid="p-sun"><label><input type="checkbox"><div><b>防晒霜 + 墨镜</b><p>冬天地中海太阳也厉害，圣岛白色建筑反光强。</p></div></label></li>
+    <li class="pk" data-pid="p-lip"><label><input type="checkbox"><div><b>润唇膏 + 护手霜</b></div></label></li>
+    <li class="pk" data-pid="p-meds"><label><input type="checkbox"><div><b>常用药</b><p>感冒退烧、肠胃、晕车、创可贴；处方药带英文说明书。</p></div></label></li>
+    <li class="pk" data-pid="p-warm"><label><input type="checkbox"><div><b>暖宝宝几片</b><p>迈泰奥拉 0°C 的清晨救星。</p></div></label></li>
+    <li class="pk" data-pid="p-period"><label><input type="checkbox"><div><b>个人护理用品</b><p>按出行日期算好备好。</p></div></label></li>
+  </ul>
+
+  <div class="group-title">📱 电子产品</div>
+  <ul class="packs">
+    <li class="pk" data-pid="p-adapter"><label><input type="checkbox"><div><b>欧标转换插头 × 2</b><p>两脚圆插，希腊西班牙通用；电压 230V 和国内一样，不用变压器。</p></div></label></li>
+    <li class="pk" data-pid="p-powerbank"><label><input type="checkbox"><div><b>充电宝</b><p>≤2 万毫安，必须随身登机，不能托运。</p></div></label></li>
+    <li class="pk" data-pid="p-cable"><label><input type="checkbox"><div><b>数据线 + 充电头</b></div></label></li>
+    <li class="pk" data-pid="p-earphone"><label><input type="checkbox"><div><b>耳机</b></div></label></li>
+    <li class="pk" data-pid="p-esim"><label><input type="checkbox"><div><b>eSIM</b><p>出发前买好（见「提前要办」），到了欧洲再激活。</p></div></label></li>
+  </ul>
+
+  <div class="group-title">🎒 杂物</div>
+  <ul class="packs">
+    <li class="pk" data-pid="p-daybag"><label><input type="checkbox"><div><b>小背包 / 斜挎包</b><p>每天出门用，大包放住处；雅典地铁、巴塞罗那人多处背前面。</p></div></label></li>
+    <li class="pk" data-pid="p-shopbag"><label><input type="checkbox"><div><b>折叠购物袋</b><p>欧洲超市购物袋收费。</p></div></label></li>
+    <li class="pk" data-pid="p-bottle"><label><input type="checkbox"><div><b>保温杯</b><p>冬天随时喝口热水。</p></div></label></li>
+    <li class="pk" data-pid="p-lock"><label><input type="checkbox"><div><b>行李锁 + 行李牌</b><p>行李牌写英文名和邮箱。</p></div></label></li>
+    <li class="pk" data-pid="p-wipes"><label><input type="checkbox"><div><b>湿巾 + 免洗洗手液</b></div></label></li>
+    <li class="pk" data-pid="p-pen"><label><input type="checkbox"><div><b>笔 1 支</b></div></label></li>
+    <li class="pk" data-pid="p-snack"><label><input type="checkbox"><div><b>少量零食</b><p>1/25 上修道院那天午饭从简，靠面包店和零食顶上。</p></div></label></li>
+  </ul>
+
+  <div class="group-title">❌ 不用带</div>
+  <div class="card">
+    <p style="margin:0">吹风机（民宿都有）· 贵重首饰 · 大瓶液体（随身超过 100ml 过不了安检）· 高跟鞋（石头路和几百级台阶会哭）</p>
+  </div>
+</section>
+
 <!-- ===== 翻译 ===== -->
 <section id="translate">
   <h2>翻译</h2>
@@ -949,7 +881,7 @@ What is the total price, and do you take card or cash? Thank you!</pre>
   <div class="card">
     <dl>
       <dt>🌡️ 天气和穿衣</dt>
-      <dd>雅典 6–13°C；卡兰巴卡 0–8°C，可能有霜；圣托里尼 10–14°C，风大；巴塞罗那 6–15°C；蒙塞拉特山顶约 0°C。<br>带防风外套 + 薄羽绒 + <b>防滑鞋</b>（修道院台阶可能结薄冰）。<a href="#pack">👉 完整清单见「必带物品」</a></dd>
+      <dd>雅典 6–13°C；卡兰巴卡 0–8°C，可能有霜；圣托里尼 10–14°C，风大；巴塞罗那 6–15°C；蒙塞拉特山顶约 0°C。<br>带防风外套 + 薄羽绒 + <b>防滑鞋</b>（修道院台阶可能结薄冰）。</dd>
       <dt>📱 上网</dt>
       <dd>用欧洲 eSIM，不要用国内漫游流量（谷歌地图会用不了）。出发前下载离线地图。</dd>
       <dt>💶 钱</dt>
@@ -1031,35 +963,31 @@ What is the total price, and do you take card or cash? Thank you!</pre>
       state[li.getAttribute('data-id')]=this.checked;save();paint();
     });
   });
-
-  /* pack list */
+  /* ---- 物品清单 ---- */
   var PKEY='gr27-pack';
-  var pstate={};
-  try{pstate=JSON.parse(localStorage.getItem(PKEY)||'{}');}catch(e){}
-  function psave(){try{localStorage.setItem(PKEY,JSON.stringify(pstate));}catch(e){}}
-  var pitems=[].slice.call(document.querySelectorAll('.pitem'));
-  function ppaint(){
+  var packState={};
+  try{packState=JSON.parse(localStorage.getItem(PKEY)||'{}');}catch(e){}
+  function savePack(){try{localStorage.setItem(PKEY,JSON.stringify(packState));}catch(e){}}
+  var packs=[].slice.call(document.querySelectorAll('.pk'));
+  function paintPack(){
     var done=0;
-    pitems.forEach(function(li){
-      var id=li.getAttribute('data-id');
-      var isDone=!!pstate[id];
-      li.querySelector('input').checked=isDone;
-      li.classList.toggle('done',isDone);
-      if(isDone)done++;
+    packs.forEach(function(li){
+      var on=!!packState[li.getAttribute('data-pid')];
+      li.querySelector('input').checked=on;
+      if(on){li.classList.add('done');done++;}else{li.classList.remove('done');}
     });
     document.getElementById('packN').textContent=done;
-    document.getElementById('packAll').textContent=pitems.length;
-    document.getElementById('pbar').style.width=(pitems.length?done/pitems.length*100:0)+'%';
+    document.getElementById('packAll').textContent=packs.length;
   }
-  pitems.forEach(function(li){
+  packs.forEach(function(li){
     li.querySelector('input').addEventListener('change',function(){
-      pstate[li.getAttribute('data-id')]=this.checked;psave();ppaint();
+      packState[li.getAttribute('data-pid')]=this.checked;savePack();paintPack();
     });
   });
-  ppaint();
+  paintPack();
 
   document.getElementById('reset').addEventListener('click',function(){
-    if(confirm('确定清空这台手机上的所有勾选？')){state={};pstate={};save();psave();paint();ppaint();}
+    if(confirm('确定清空这台手机上的所有勾选？')){state={};save();packState={};savePack();paint();paintPack();}
   });
 
   var days=[].slice.call(document.querySelectorAll('.day'));
