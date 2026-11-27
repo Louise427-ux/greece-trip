@@ -98,6 +98,15 @@ ol.tl li>div p{margin:3px 0 0;font-size:14px;color:var(--mute)}
 .msg pre{white-space:pre-wrap;word-break:break-word;background:#f4f6f9;border-radius:8px;padding:10px 12px;margin:0;font-family:inherit;font-size:14.5px;line-height:1.65}
 .msg pre.en{background:var(--blue-l)}
 .msg mark{background:#ffe58a;border-radius:3px;padding:0 2px}
+.msg.fold{padding:10px 16px}
+.msg-head{display:flex;align-items:center;gap:10px;cursor:pointer}
+.msg-tt{flex:1 1 auto;min-width:0}
+.msg-tt h3{margin:0}
+.msg-tt .note{margin-top:2px;font-size:12.5px}
+.msg .chev{flex:0 0 auto;color:var(--mute);font-size:13px;transition:transform .15s}
+.msg.fold .msg-body{display:none}
+.msg.fold.open .msg-body{display:block}
+.msg.fold.open .chev{transform:rotate(90deg)}
 button.copy{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:6px 14px;font-size:14px;cursor:pointer}
 button.copy.ok{background:var(--green)}
 #tx{width:100%;min-height:96px;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;font-family:inherit;resize:vertical}
@@ -273,7 +282,7 @@ button.lnk{background:none;border:0;color:var(--blue);font-size:13px;padding:0;t
 <!-- ===== 发消息 ===== -->
 <section id="msgs">
   <h2>发消息<small>点「复制」，粘贴就能发</small></h2>
-  <p class="note">中文用来看懂意思，发给对方用英文。<mark>黄色</mark>的地方粘贴后改成实际内容。房东都在爱彼迎 App 的「消息」里发。</p>
+  <p class="note">中文用来看懂意思，发给对方用英文。<mark>黄色</mark>的地方粘贴后改成实际内容。房东都在爱彼迎 App 的「消息」里发。<button class="lnk" id="msgAll" type="button">全部展开</button></p>
 
   <div class="msg">
     <h3>① Sky &amp; Stone 房东：提前放行李</h3>
@@ -1078,6 +1087,30 @@ What is the total price, and do you take card or cash? Thank you!</pre>
       var pre=btn.parentNode.nextElementSibling;
       copyText(pre.textContent.trim(),btn);
     });
+  });
+
+  /* ---- 发消息折叠：把每条消息包成 标题栏 + 折叠内容 ---- */
+  var msgs=[].slice.call(document.querySelectorAll('.msg'));
+  msgs.forEach(function(m){
+    var body=document.createElement('div');body.className='msg-body';
+    var n=m.firstChild;
+    while(n){var nx=n.nextSibling;body.appendChild(n);n=nx;}
+    var h=body.querySelector('h3'),note=body.querySelector('.note');
+    var head=document.createElement('div');head.className='msg-head';
+    var tt=document.createElement('div');tt.className='msg-tt';
+    if(h)tt.appendChild(h);
+    if(note)tt.appendChild(note);
+    var chev=document.createElement('span');chev.className='chev';chev.textContent='▶';
+    head.appendChild(tt);head.appendChild(chev);
+    m.appendChild(head);m.appendChild(body);
+    m.classList.add('fold');
+    head.addEventListener('click',function(){m.classList.toggle('open');});
+  });
+  var msgAll=document.getElementById('msgAll');
+  if(msgAll)msgAll.addEventListener('click',function(){
+    var anyClosed=msgs.some(function(m){return !m.classList.contains('open');});
+    msgs.forEach(function(m){m.classList.toggle('open',anyClosed);});
+    msgAll.textContent=anyClosed?'全部收起':'全部展开';
   });
 })();
 </script>
